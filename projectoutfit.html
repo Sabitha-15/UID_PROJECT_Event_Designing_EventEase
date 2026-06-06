@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management - Indian Event Outfits</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-style: italic;
+            margin: 0;
+            padding: 0;
+            background-color: rgb(248, 227, 232, 0.7);
+        }
+
+        section {
+            padding: 40px 20px;
+            margin: 0 auto;
+            max-width: 1200px;
+            background-color: rgb(183, 138, 192, 0.5);
+        }
+
+        section h2 {
+            color: #131921;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        .heading-image {
+            display: block;
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .item {
+            background-color: rgb(248, 227, 232, 0.7);
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .item img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .item h3 {
+            padding: 10px;
+            color: #333;
+            background-color: rgb(248, 227, 232, 0.7);
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0;
+            text-transform: capitalize;
+        }
+
+        .item p {
+            padding: 10px;
+            color: #888;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .item .rating {
+            color: rgb(113, 78, 122);
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .item .rating .star {
+            color: rgb(113, 78, 122);
+        }
+
+        .item .btn {
+            margin-top: 15px;
+            padding: 8px 20px;
+            background-color: rgb(113, 78, 122);
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .item .btn:hover {
+            background-color: rgb(113, 78, 122, 0.5);
+        }
+
+        .selected {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        .view-btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .view-btn-container .btn {
+            padding: 20px 40px;
+            font-size: 20px;
+            background-color: rgb(113, 78, 122);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-btn-container .btn:hover {
+            background-color: rgb(113, 78, 122, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+.footer { text-align: center; padding: 20px; background-color:rgb(183,138,192); color: white; font-size: 1rem; }
+
+    </style>
+</head>
+<body>
+    <section id="clothes">
+        <h2>OUTFITS</h2>
+        <div class="container">
+            <div class="item">
+                <img src="saree.jpg" alt="Traditional Saree">
+                <h3>Traditional Saree</h3>
+                <p>Elegant saree perfect for any traditional event.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'saree.jpg', 'Traditional Saree', 'Elegant saree perfect for any traditional event.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="lehanga.jpg" alt="Embroidered Lehenga">
+                <h3>Embroidered Lehenga</h3>
+                <p>Stunning embroidered lehenga for weddings and celebrations.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'lehanga.jpg', 'Embroidered Lehenga', 'Stunning embroidered lehenga for weddings and celebrations.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="dsaree.jpg" alt="Designer Saree">
+                <h3>Designer Saree</h3>
+                <p>Exclusive designer saree for high-profile events.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'dsaree.jpg', 'Designer Saree', 'Exclusive designer saree for high-profile events.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="printedlehenga.jpg" alt="Printed Lehenga">
+                <h3>Printed Lehenga</h3>
+                <p>Modern lehenga with a beautiful print.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'printedlehenga.jpg', 'Printed Lehenga', 'Modern lehenga with a beautiful print.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="netlehanga.jpg" alt="Net Lehenga">
+                <h3>Net Lehenga</h3>
+                <p>Elegant net lehenga for evening parties.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'netlehanga.jpg', 'Net Lehenga', 'Elegant net lehenga for evening parties.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="palazzo.jpg" alt="Palazzo Suit">
+                <h3>Palazzo Suit</h3>
+                <p>Trendy palazzo suit for casual outings.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'palazzo.jpg', 'Palazzo Suit', 'Trendy palazzo suit for casual outings.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="sharara.jpg" alt="Sharara Set">
+                <h3>Sharara Set</h3>
+                <p>Elegant sharara set for weddings and parties.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'sharara.jpg', 'Sharara Set', 'Elegant sharara set for weddings and parties.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="fusion.jpg" alt="Fusion Dress">
+                <h3>Fusion Dress</h3>
+                <p>Modern fusion dress for a stylish appearance.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'fusion.jpg', 'Fusion Dress', 'Modern fusion dress for a stylish appearance.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="traditionalcholi.jpg" alt="Traditional Choli">
+                <h3>Traditional Choli</h3>
+                <p>Beautiful choli for pairing with lehengas.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'traditionalcholi.jpg', 'Traditional Choli', 'Beautiful choli for pairing with lehengas.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="anarkali.jpg" alt="Anarkali Dress">
+                <h3>Anarkali Dress</h3>
+                <p>Beautiful anarkali dress for festive occasions.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'anarkali.jpg', 'Anarkali Dress', 'Beautiful anarkali dress for festive occasions.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="kurta.jpg" alt="Embroidered Kurta">
+                <h3>Embroidered Kurta</h3>
+                <p>Stylish embroidered kurta for casual outings.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'kurta.jpg', 'Embroidered Kurta', 'Stylish embroidered kurta for casual outings.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="patiala.jpg" alt="Patiala Suit">
+                <h3>Patiala Suit</h3>
+                <p>Traditional Patiala suit for festive celebrations.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'patiala.jpg', 'Patiala Suit', 'Traditional Patiala suit for festive celebrations.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="churidar.jpg" alt="Churidar Set">
+                <h3>Churidar Set</h3>
+                <p>Elegant churidar set for formal events.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'churidar.jpg', 'Churidar Set', 'Elegant churidar set for formal events.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="cottonsaree.jpg" alt="Cotton Saree">
+                <h3>Cotton Saree</h3>
+                <p>Comfortable cotton saree for daily wear.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'cottonsaree.jpg', 'Cotton Saree', 'Comfortable cotton saree for daily wear.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="bridallehenga.jpg" alt="Bridal Lehenga">
+                <h3>Bridal Lehenga</h3>
+                <p>Exquisite bridal lehenga for your special day.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'bridallehenga.jpg', 'Bridal Lehenga', 'Exquisite bridal lehenga for your special day.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="designersaree.jpg" alt="Designer Saree">
+                <h3>Designer Saree</h3>
+                <p>Exclusive designer saree for high-profile events.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'designersaree.jpg', 'Designer Saree', 'Exclusive designer saree for high-profile events.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="casualdress.jpg" alt="Casual Dress">
+                <h3>Casual Dress</h3>
+                <p>Comfortable casual dress for everyday wear.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'casualdress.jpg', 'Casual Dress', 'Comfortable casual dress for everyday wear.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="brocadelehenga.jpg" alt="Brocade Lehenga Skirt">
+                <h3>Brocade Lehenga Skirt</h3>
+                <p>Elegant brocade lehenga skirt for festive celebrations.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'brocadelehenga.jpg', 'Brocade Lehenga Skirt', 'Elegant brocade lehenga skirt for festive celebrations.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="layerdress.jpg" alt="Layered Dress">
+                <h3>Layered Dress</h3>
+                <p>Trendy layered dress for a stylish look.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'layerdress.jpg', 'Layered Dress', 'Trendy layered dress for a stylish look.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="embrioderedjacket.jpg" alt="Embroidered Jacket">
+                <h3>Embroidered Jacket</h3>
+                <p>Stylish embroidered jacket for a complete look.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'embrioderedjacket.jpg', 'Embroidered Jacket', 'Stylish embroidered jacket for a complete look.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="tunictop.jpg" alt="Tunic Top">
+                <h3>Tunic Top</h3>
+                <p>Comfortable tunic top for casual wear.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'tunictop.jpg', 'Tunic Top', 'Comfortable tunic top for casual wear.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="kaftan.jpg" alt="Kaftan Dress">
+                <h3>Kaftan Dress</h3>
+                <p>Stylish kaftan dress for a relaxed and chic look.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'kaftan.jpg', 'Kaftan Dress', 'Stylish kaftan dress for a relaxed and chic look.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="sherwani.jgp.jpg" alt="Sherwani">
+                <h3>Sherwani</h3>
+                <p>Elegant sherwani for weddings and formal events.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'sherwani.jpg', 'Sherwani', 'Elegant sherwani for weddings and formal events.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="kurtamen.jpg" alt="Kurta Pajama">
+                <h3>Kurta Pajama</h3>
+                <p>Stylish kurta pajama for festive occasions.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'kurtamen.jpg', 'Kurta Pajama', 'Stylish kurta pajama for festive occasions.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="nehrujacket.jpg" alt="Nehru Jacket">
+                <h3>Nehru Jacket</h3>
+                <p>Trendy Nehru jacket for a smart casual look.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'nehrujacket.jpg', 'Nehru Jacket', 'Trendy Nehru jacket for a smart casual look.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="dhoti.jpg" alt="Dhoti">
+                <h3>Dhoti</h3>
+                <p>Traditional dhoti for cultural and religious ceremonies.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'dhoti.jpg', 'Dhoti', 'Traditional dhoti for cultural and religious ceremonies.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="bandgala.jpg" alt="Bandhgala">
+                <h3>Bandhgala</h3>
+                <p>Elegant bandhgala for formal occasions and parties.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'bandgala.jpg', 'Bandhgala', 'Elegant bandhgala for formal occasions and parties.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="casualshirt.jpg" alt="Casual Shirts">
+                <h3>Casual Shirts</h3>
+                <p>Stylish and comfortable casual shirts, perfect for any laid-back occasion.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'casualshirt.jpg', 'Casual Shirts', 'Stylish and comfortable casual shirts, perfect for any laid-back occasion.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="blazer.jpg" alt="Blazer">
+                <h3>Blazer</h3>
+                <p>Elegant blazers perfect for adding a sharp, stylish touch to any formal event.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'blazer.jpg', 'Blazer', 'Elegant blazers perfect for adding a sharp, stylish touch to any formal event.')">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="lungi.jpg" alt="Lungi">
+                <h3>Lungi</h3>
+                <p>Comfortable lungi for casual and traditional wear.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'lungi.jpg', 'Lungi', 'Comfortable lungi for casual and traditional wear.')">Select</button>
+            </div>
+        </div>
+
+        <div class="view-btn-container">
+            <button class="btn" onclick="window.location.href='designercontact.html'">View</button>
+        </div>
+    </section>
+
+    <script>
+        function toggleSelect(button, imgSrc, name, description) {
+            const isSelected = button.classList.contains('selected');
+            let selectedItems = JSON.parse(localStorage.getItem('selectedOutfits')) || [];
+
+            if (isSelected) {
+                button.classList.remove('selected');
+                button.textContent = 'Select';
+                selectedItems = selectedItems.filter(item => item.name !== name);
+            } else {
+                button.classList.add('selected');
+                button.textContent = 'Selected';
+                selectedItems.push({ imgSrc, name, description });
+            }
+
+            localStorage.setItem('selectedOutfits', JSON.stringify(selectedItems));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectedItems = JSON.parse(localStorage.getItem('selectedOutfits')) || [];
+            document.querySelectorAll('.item').forEach(item => {
+                const name = item.querySelector('h3').textContent;
+                const button = item.querySelector('.btn');
+                button.textContent = 'Select'; // Reset button text to "Select" on refresh
+                if (selectedItems.some(selected => selected.name === name)) {
+                    button.classList.add('selected'); // Keep the selected style
+                }
+            });
+        });
+    </script>
+<div class="footer">
+    <p>&copy; 2025 Dhvani-Elegance in Every Detail.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Karma Yoga - Living by Example</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #f833e8, rgb(183, 138, 192, 0.5));
+      color: #fff;
+    }
+
+    .poster-container {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .poster-title {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .poster-subtitle {
+      font-size: 20px;
+      font-style: italic;
+      margin-bottom: 40px;
+    }
+
+    .profiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .profile {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .profile:hover {
+      transform: translateY(-5px);
+    }
+
+    .profile img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      margin-bottom: 15px;
+    }
+
+    .profile h3 {
+      margin: 10px 0 5px;
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .profile p {
+      font-size: 15px;
+      color: #f0e6f0;
+    }
+
+    @media (max-width: 600px) {
+      .poster-title {
+        font-size: 32px;
+      }
+
+      .poster-subtitle {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster-container">
+    <div class="poster-title">Karma Yoga in Action</div>
+    <div class="poster-subtitle">Selfless Service – A Life of Purpose</div>
+    
+    <div class="profiles">
+      <!-- Kalam -->
+      <div class="profile">
+        <img src="abdul kalam.jpg" alt="APJ Abdul Kalam">
+        <h3>Dr. A.P.J. Abdul Kalam</h3>
+        <p>The 'Missile Man' who served India selflessly, from teaching to scientific innovation to presidency — always giving more than he received.</p>
+      </div>
+
+      <!-- Medha Patkar -->
+      <div class="profile">
+        <img src="medha.jpg" alt="Medha Patkar">
+        <h3>Medha Patkar</h3>
+        <p>A fearless activist for the marginalized, dedicating decades to environmental justice and the rights of the displaced through Narmada Bachao Andolan.</p>
+      </div>
+
+      <!-- Gandhi -->
+      <div class="profile">
+        <img src="mahatma.jpg" alt="Mahatma Gandhi">
+        <h3>Mahatma Gandhi</h3>
+        <p>Led India to freedom not by power, but by truth and non-violence. Karma Yoga embodied in every march, fast, and spoken word.</p>
+      </div>
+
+      <!-- Sonu Sood -->
+      <div class="profile">
+        <img src="sonu.jpg" alt="Sonu Sood">
+        <h3>Sonu Sood</h3>
+        <p>Modern-day hero who turned pandemic despair into hope by helping thousands reach home, find work, and access healthcare – expecting nothing in return.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

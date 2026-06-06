@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Catering Services - Event Management</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            font-style: italic;
+            margin: 0;
+            padding: 0;
+            background-color: #ddb4de; /* Very Light Lavender background */
+            color: #4b2f8e; /* Dark Violet Text */
+        }
+
+        header {
+            background-color: #9B7BB5; /* Slightly darker lavender shade */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .catering-services {
+            display: grid; /* Use grid layout for straight alignment */
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Dynamic grid layout */
+            gap: 20px; /* Space between the items */
+            justify-items: center; /* Center the items in each grid cell */
+            margin-top: 20px;
+        }
+
+        .service {
+            display: flex;
+            flex-direction: column; /* Align items vertically (image on top, text below) */
+            align-items: center; /* Center the items horizontally */
+            background-color: #FFF0F5; /* Lavender Blush */
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center; /* Center the text inside the service container */
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #F6C1C1; /* Light Pink Accent */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 30px;
+            width: 100%; /* Ensure service takes full width */
+        }
+
+        .service:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .service img {
+            width: 150px; /* Set the width of the image */
+            height: 150px; /* Set the height of the image */
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px; /* Space between image and text */
+        }
+
+        .service h3 {
+            color: #4b2f8e; /* Dark Violet Text */
+            font-size: 1.8em;
+            margin-top: 0;
+            text-align: center; /* Center the heading text */
+        }
+
+        .service p {
+            color: #4b2f8e; /* Dark Violet Text */
+            font-size: 1.1em;
+            margin-top: 10px;
+            line-height: 1.6;
+            text-align: center; /* Center the paragraph text */
+        }
+
+        .button {
+            background-color: #9B7BB5; /* Slightly darker lavender */
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            transition: background-color 0.3s ease;
+            text-align: center; /* Ensure button text is centered */
+        }
+
+        .button:hover {
+            background-color: #6a8fb1; /* Slightly darker bluish */
+        }
+
+        footer {
+            background-color: #9B7BB5; /* Slightly darker lavender */
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Indian Catering Services</h1>
+        <p>Offering vibrant and authentic catering for your special events</p>
+    </header>
+
+    <div class="container">
+        <h1>Our Top Catering Services</h1>
+        <div class="catering-services">
+            <div class="service">
+                <img src="C:\Users\admin\Pictures\Indian Food Logo 5624848 Vector Art at Vecteezy_files\indian-food-logo-vector.jpg" alt="North Indian Catering">
+                <div>
+                    <h3>North Indian Catering</h3>
+                    <p>Experience rich flavors of North India with butter chicken, naan, and other delicacies. A royal choice for your event.</p>
+                    <a href="#" class="button">Book Now</a>
+                </div>
+            </div>
+
+            <div class="service">
+                <img src="C:\Users\admin\Pictures\creative desi food logo - Google Search_files\Vadakkam-South-Indian-Meals-Vector-Mascot-Logo-Template-25-small.jpg" alt="South Indian Catering">
+                <div>
+                    <h3>South Indian Catering</h3>
+                    <p>Delight in authentic South Indian cuisine with dosas, idlis, and sambar served with the best chutneys.</p>
+                    <a href="#" class="button">Book Now</a>
+                </div>
+            </div>
+
+            <div class="service">
+                <img src="C:\Users\admin\Pictures\Templates_files\1600w-icG-aueOLBo.webp" alt="Mughlai Catering">
+                <div>
+                    <h3>Royal Mughlai Catering</h3>
+                    <p>Indulge in royal Mughlai dishes like biryani, kebabs, and rich gravies, perfect for luxurious events.</p>
+                    <a href="#" class="button">Book Now</a>
+                </div>
+            </div>
+
+            <div class="service">
+                <img src="C:\Users\admin\Pictures\Templates_files\1600w-6C6QBzXYqss.webp" alt="Sugar Bliss Catering">
+                <div>
+                    <h3>Sugar Bliss Catering</h3>
+                    <p>Sweets and desserts are indulgent treats designed to satisfy your cravings with a variety of delicious, sugary delights.</p>
+                    <a href="#" class="button">Book Now</a>
+                </div>
+            </div>
+
+            <div class="service">
+                <img src="C:\Users\admin\Pictures\Sea food menu stock vector. Illustration of nautical - 49498844_files\sea-food-menu-banner-restaurant-49498844.jpg" alt="Coastal Indian Catering">
+                <div>
+                    <h3>Coastal Indian Catering</h3>
+                    <p>Relish fresh seafood with coastal curries like fish curry and prawn masala, cooked with coconut-based gravies.</p>
+                    <a href="#" class="button">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Event Management Services. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

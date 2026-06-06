@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management - Clothes and Accessories</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8e3e8;
+font-style:italic;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgb(183,138,192,0.5);
+            color: white;
+            padding: 10px 20px;
+        }
+
+        .logo h1 {
+            margin: 0;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            margin: 0 20px;
+        }
+
+        .search-bar input {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 400px; /* Set a max width for the search bar */
+        }
+
+        .search-bar button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #555;
+            color: white;
+            cursor: pointer;
+        }
+
+        .user-options button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #555;
+            color: white;
+            cursor: pointer;
+        }
+
+        nav {
+            background-color:rgb(183,138,192);
+            text-align: center; /* Center the navigation bar */
+            padding: 10px 0; /* Add some padding for better spacing */
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: inline-flex; /* Use inline-flex to center the items */
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .hero {
+            position: relative;
+            background-image: url('access.jpg'); /* Replace with your image */
+            background-size: cover;
+            background-position: center;
+background-repeat:no-repeat;
+            height: 400px; /* Adjust height as needed */
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .description {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2em;
+        }
+
+        .box-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .box {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            width: 30%; /* Adjust width as needed */
+            padding: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .box:hover {
+    transform: translateY(-5px); /* Slight lift effect */
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); /* Add shadow for depth */
+}
+
+        .box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: rgb(183,138,192,0.8);
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h1>Dhvani</h1>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for outfits, accessories, sandals...">
+            <button>Search</button>
+        </div>
+           </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="file:///C:/Users/Laptop/Documents/UID/projectoutfit.html">Outfits</a></li>
+            <li><a href="file:///C:/Users/Laptop/Documents/UID/accproject.html">Accessories</a></li>
+            <li><a href="file:///C:/Users/Laptop/Documents/UID/projectsandals.html">Sandals</a></li>
+        </ul>
+    </nav>
+
+        <!-- Main Content Section -->
+    <main>
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Welcome to Event Management</h1>
+        </div>
+
+        <!-- Description Section -->
+        <div class="description">
+            <p>Your one-stop destination for stylish outfits, trendy accessories, and comfortable sandals. Explore our curated collections to find the perfect look for any occasion!</p>
+        </div>
+
+        <!-- Box Container for Outfits, Accessories, and Slippers -->
+        <div class="box-container">
+            <div class="box">
+                <h2>Outfits</h2>
+              <a href="file:///C:/Users/Laptop/Documents/UID/projectoutfit.html">Click Here</a>  <img src="outfit-box.jpg" alt="Outfits" />               <p>Discover a variety of stylish outfits for every occasion.</p>
+            </div>
+            <div class="box">
+                <h2>Accessories</h2>
+<a href="file:///C:/Users/Laptop/Documents/UID/accproject.html"> Click Here </a>
+                <img src="accessory-box.jpg" alt="Accessories" /> <!-- Replace with your image -->
+                <p>Complete your look with our trendy accessories.</p>
+            </div>
+            <div class="box">
+                <h2>Sandals</h2>
+<a href="file:///C:/Users/Laptop/Documents/UID/projectsandals.html">  Click Here </a>    
+                <img src="sandal.jpg" alt="Slippers" /> <!-- Replace with your image -->
+                <p>Relax in style with our comfortable sandals.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 Dhvani-Elegance in Every Detail.</p>
+    </footer>
+
+</body>
+</html>

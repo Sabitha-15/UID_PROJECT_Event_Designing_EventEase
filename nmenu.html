@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>North Indian Feast Menu</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            font-style: italic;
+            margin: 0;
+            padding: 0;
+            background-color: rgb(183,138,192,0.5);
+            color: #4b2f8e;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 15px;
+            background-color: #f8e3e8;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #7f5a9e;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 img {
+            width: 150px;
+            margin-right: 20px;
+        }
+
+        .menu-category {
+            margin-bottom: 30px;
+        }
+
+        .menu-category h2 {
+            text-align: center;
+            text-transform: uppercase;
+            color: #7f5a9e;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #7f5a9e;
+            padding-bottom: 8px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: #FFF0F5;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu-item:hover {
+            background-color: #f1f1f1;
+        }
+
+        .menu-item-name {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #4b2f8e;
+            flex: 2;
+        }
+
+        .menu-item-price {
+            font-size: 1em;
+            color: #9B7BB5;
+            flex: 1;
+            text-align: center;
+        }
+
+        .select-box {
+            padding: 4px;
+            font-size: 0.9em;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 60px;
+            text-align: center;
+        }
+
+        .order-form {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .book-button {
+            background-color: #9B7BB5;
+            color: white;
+            font-size: 1.1em;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .book-button:hover {
+            background-color: #6a8fb1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .footer a {
+            color: #9B7BB5;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><img src="indian-food-logo-vector.jpg" alt="Logo">North Indian Catering</h1>
+
+        <!-- Appetizers Section -->
+        <div class="menu-category">
+            <h2>Mini Delights</h2>
+            <div class="menu-item">
+                <div class="menu-item-name">Samosa</div>
+                <div class="menu-item-price">₹30</div>
+                <select class="select-box" data-price="30">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Paneer Tikka</div>
+                <div class="menu-item-price">₹110</div>
+                <select class="select-box" data-price="110">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Aloo Tikka</div>
+                <div class="menu-item-price">₹90</div>
+                <select class="select-box" data-price="90">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Dhokla</div>
+                <div class="menu-item-price">₹70</div>
+                <select class="select-box" data-price="70">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Pav Bhaji</div>
+                <div class="menu-item-price">₹100</div>
+                <select class="select-box" data-price="100">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Bhel Puri</div>
+                <div class="menu-item-price">₹40</div>
+                <select class="select-box" data-price="40">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Aloo Papri Chaat</div>
+                <div class="menu-item-price">₹80</div>
+                <select class="select-box" data-price="80">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Pani Puri</div>
+                <div class="menu-item-price">₹60</div>
+                <select class="select-box" data-price="60">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Chana Chaat</div>
+                <div class="menu-item-price">₹50</div>
+                <select class="select-box" data-price="50">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Main Course Section -->
+        <div class="menu-category">
+            <h2>Heart of the Meal</h2>
+            <div class="menu-item">
+                <div class="menu-item-name">Butter Chicken</div>
+                <div class="menu-item-price">₹200</div>
+                <select class="select-box" data-price="200">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Rogan Josh</div>
+                <div class="menu-item-price">₹250</div>
+                <select class="select-box" data-price="250">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Paneer Makhani</div>
+                <div class="menu-item-price">₹150</div>
+                <select class="select-box" data-price="150">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Dal Makhani</div>
+                <div class="menu-item-price">₹120</div>
+                <select class="select-box" data-price="120">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Kadhai Paneer</div>
+                <div class="menu-item-price">₹200</div>
+                <select class="select-box" data-price="200">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Tandoori Chicken</div>
+                <div class="menu-item-price">₹250</div>
+                <select class="select-box" data-price="250">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Chole Bhature</div>
+                <div class="menu-item-price">₹150</div>
+                <select class="select-box" data-price="150">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Methi Malai Murg</div>
+                <div class="menu-item-price">₹200</div>
+                <select class="select-box" data-price="200">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Gosht Nihari</div>
+                <div class="menu-item-price">₹270</div>
+                <select class="select-box" data-price="270">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Breads & Rice Section -->
+        <div class="menu-category">
+            <h2>Flatbreads & Rice Treasures</h2>
+            <div class="menu-item">
+                <div class="menu-item-name">Butter Naan</div>
+                <div class="menu-item-price">₹40</div>
+                <select class="select-box" data-price="40">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Garlic Naan</div>
+                <div class="menu-item-price">₹50</div>
+                <select class="select-box" data-price="50">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Jeera Rice</div>
+                <div class="menu-item-price">₹100</div>
+                <select class="select-box" data-price="100">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Pulao</div>
+                <div class="menu-item-price">₹120</div>
+                <select class="select-box" data-price="120">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Desserts Section -->
+        <div class="menu-category">
+            <h2>Sweet Endings</h2>
+            <div class="menu-item">
+                <div class="menu-item-name">Gulab Jamun</div>
+                <div class="menu-item-price">₹40</div>
+                <select class="select-box" data-price="40">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Rasgulla</div>
+                <div class="menu-item-price">₹50</div>
+                <select class="select-box" data-price="50">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-name">Kulfi</div>
+                <div class="menu-item-price">₹80</div>
+                <select class="select-box" data-price="80">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-form">
+        <button class="book-button" onclick="saveAndRedirect()">Review Selection</button>
+    </div>
+
+    <script>
+        function saveAndRedirect() {
+            const selectedItems = [];
+            const items = document.querySelectorAll('.menu-item');
+
+            items.forEach(item => {
+                const name = item.querySelector('.menu-item-name').textContent.trim();
+                const price = parseInt(item.querySelector('.menu-item-price').textContent.replace('₹', ''));
+                const quantity = parseInt(item.querySelector('select').value);
+
+                if (quantity > 0) {
+                    selectedItems.push({ name, price, quantity });
+                }
+            });
+
+            if (selectedItems.length > 0) {
+                // Merge new items with existing ones in localStorage
+                const allSelections = JSON.parse(localStorage.getItem('allSelections') || '[]');
+                const updatedSelections = [...allSelections, ...selectedItems];
+                localStorage.setItem('allSelections', JSON.stringify(updatedSelections));
+
+                // Show alert
+                alert('Your order details have been successfully shared with the restaurant!');
+
+                // Redirect to order summary page
+                window.location.href = 'order-summary.html';
+            } else {
+                alert('Please select at least one item before submitting.');
+            }
+        }
+    </script>
+</body>
+</html>

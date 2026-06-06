@@ -1,0 +1,94 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8e3e8; /* Soft creamy blush pink background */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    overflow-y: auto; /* Enables scrolling */
+}
+
+.container {
+    background: rgb(183,138,192,0.5); /* Lighter lavender color for the main block */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 480px;
+    border: 1px solid #9c7b3b; /* Dark gold border for emphasis */
+}
+
+h2 {
+    color: #ffffff; /* White color for the heading to contrast with the lavender background */
+    font-size: 2.6rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #f3e0f0; /* Light pinkish tone for the description text */
+    margin-bottom: 25px;
+}
+
+.manager-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.manager-card {
+    background-color: #f9e6fb; /* Soft blush pink for manager cards */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #9c7b3b; /* Darker gold border */
+}
+
+.manager-card h3 {
+    color: #5d2e6b; /* Dark lavender for manager names */
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+}
+
+.manager-card p {
+    color: #333; /* Dark gray for contact details */
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.manager-card p:last-child {
+    margin-bottom: 0;
+}
+
+.social-links {
+    margin-top: 25px;
+}
+
+.social-icon {
+    display: inline-block;
+    margin: 12px;
+    padding: 14px 24px;
+    background: #9c7b3b; /* Darker gold for the social buttons */
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.social-icon:hover {
+    background: #7e602a; /* Darker gold on hover */
+    transform: scale(1.1);
+}
+ .footer {
+            background-color: rgb(183, 138, 192, 0.9); /* Slightly darker lavender */
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }

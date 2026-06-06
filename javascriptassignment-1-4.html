@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+<input type="number" id="onedigit" placeholder="Enter a number:">
+<button onclick="findfactorial(number)" value="Factorial">Factorial</button>
+<p id="result"></p>
+<script>
+function findfactorial(number){
+let number=document.getElementById("onedigit").value;
+let result;
+if(digit==0||digit==1){
+return 1;
+}
+result=number*findfactorial(number-1);
+document.getElementById("result").innerHTML=result;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EVENT MANAGEMENT</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            overflow-x: auto;
+            overflow-y: auto; 
+        }
+        p {
+            color: rgb(187, 155, 189);
+            font-style: italic;
+            font-size: 20px;
+        }
+        nav {
+            background-color: rgba(187, 155, 189, 0.6);
+            color: black;
+            padding: 10px;
+            width: 100%;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            gap: 20px;
+            z-index: 1000;
+        }
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 100%;
+            margin-right: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            padding: 15px;
+            display: block;
+            font-size: 20px;
+        }
+        nav a:hover {
+            background-color: rgb(187, 155, 189);
+            color: black;
+        }
+
+        /* Dropdown Styling */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgb(245, 245, 220);
+            min-width: 500px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            top: 100%;
+            left: 0;
+            z-index: 1000;
+            justify-content: space-between;
+        }
+        .dropdown:hover .dropdown-content {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .venue {
+            text-align: center;
+            margin: 10px;
+            position: relative;
+        }
+        .venue img {
+            width: 140px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .venue p {
+            margin-top: 5px;
+            font-size: 14px;
+            color: black;
+            font-style: normal;
+        }
+
+        .sub-dropdown {
+            position: absolute;
+            display: none;
+            background: rgb(245, 245, 220);
+            min-width: 150px;
+            padding: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1001;
+        }
+        .venue:hover .sub-dropdown {
+            display: block;
+        }
+        .sub-dropdown a {
+            display: block;
+            padding: 3px 0;
+            text-decoration: none;
+            color: black;
+            font-size: 12px;
+        }
+        .sub-dropdown a:hover {
+            background-color: rgb(187, 155, 189);
+            color: black;
+        }
+
+        .content {
+            flex-grow: 1;
+            padding: 70px;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+        .content img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+        /* Carousel Styling */
+        .carousel {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .carousel-images {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+        }
+        .carousel-images img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            flex-shrink: 0;
+            border-radius: 10px;
+        }
+        .description {
+            margin-top: 20px;
+            font-size: 30px;
+            line-height: 1.6;
+            text-align: justify;
+            color: rgba(187, 155, 189);
+            font-style: italic;
+        }
+        .video-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .review-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .review-container img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+        }
+        .testimonial-box {
+            border: 2px solid rgba(187, 155, 189, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            margin: 30px auto;
+            background-color: rgba(245, 245, 220, 0.8);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #testimonial-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+        #testimonial-text {
+            flex: 1;
+            text-align: left;
+        }
+        #testimonial-img {
+            width: 60%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .arrow-btn-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .arrow-btn {
+            background-color: rgba(187, 155, 189, 0.6);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            font-size: 24px;
+            cursor: pointer;
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        .arrow-fixed-right {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(187, 155, 189, 0.6);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            font-size: 24px;
+            cursor: pointer;
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        .arrow-btn:hover {
+            background-color: rgba(187, 155, 189, 0.9);
+        }
+        .collage-img {
+            display: flex;
+            margin-top: 5px;
+            justify-content: center;
+            gap: 5px;
+            margin-left: 60px;
+        }
+        .collage-img > div {
+            text-align: center;
+            width: 50vw;
+            margin-top: 10px;
+        }
+        .collage-img img {
+            border-radius: 10px;
+            width: 100%;
+            height: 80vh;
+            object-fit: contain;
+            margin-top: 10px;
+        }
+        .footer {
+            text-align: center;
+            padding: 10px;
+            background-color: rgba(183, 138, 192, 0.8);
+            color: black;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <img src="logoproject.jpg" alt="Logo" class="logo"> 
+        <a href="#">Home</a>
+        <a href="file:///C:/Users/Laptop/Documents/UID/decorationgallery.html">Decorations</a>
+        <div class="dropdown">
+            <a href="#">Venues</a>
+            <div class="dropdown-content">
+                <div class="venue">
+                    <img src="goa.jpg" alt="Goa">
+                    <p>Goa</p>
+                    <div class="sub-dropdown">
+                        <a href="file:///C:/Users/Laptop/Documents/UID/goabanquethall.html">Banquet Halls</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/goaoutdoor.html">Outdoor Events</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/goaresort.html">Resorts</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/goaeventlawn.html">Event Lawn</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/goapartyhall.html">Party Hall</a>
+                    </div>
+                </div>
+                <div class="venue">
+                    <img src="jaipur.jpg" alt="Jaipur">
+                    <p>Jaipur</p>
+                    <div class="sub-dropdown">
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jaipurban.html">Banquet Halls</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jaipuroutdoor.html">Outdoor Events</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jaipurresot.html">Resorts</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jaipureventlawn.html">Event Lawn</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jaipurparty.html">Party Hall</a>
+                    </div>
+                </div>
+                <div class="venue">
+                    <img src="udaipur.jpg" alt="Udaipur">
+                    <p>Udaipur</p>
+                    <div class="sub-dropdown">
+                        <a href="file:///C:/Users/Laptop/Documents/UID/udaipurban.html">Banquet Halls</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/udaipuroutdoor.html">Outdoor Events</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/udaipurresorts.html">Resorts</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/udaipureventlawn.html">Event Lawn</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/udaipurpartyhall.html">Party Hall</a>
+                    </div>
+                </div>
+                <div class="venue">
+                    <img src="jodhpur.jpg" alt="Jodhpur">
+                    <p>Jodhpur</p>
+                    <div class="sub-dropdown">
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jodhpurban.html">Banquet Halls</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jodhpuroutdoor.html">Outdoor Events</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jodhpurresort.html">Resorts</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jodhpureventlawn.html">Event Lawn</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/jodhpurpartyhall.html">Party Hall</a>
+                    </div>
+                </div>
+                <div class="venue">
+                    <img src="mumbai.jpg" alt="Mumbai">
+                    <p>Mumbai</p>
+                    <div class="sub-dropdown">
+                        <a href="file:///C:/Users/Laptop/Documents/UID/mumbeiban.html">Banquet Halls</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/mumbaioutdoor.html">Outdoor Events</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/mumbairesort.html">Resorts</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/mumbaieventlawn.html">Event Lawn</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/mumbaipartyhall.html">Party Hall</a>
+                    </div>
+                </div>
+                <div class="venue">
+                    <img src="kerala.jpg" alt="Kerala">
+                    <p>Kerala</p>
+                    <div class="sub-dropdown">
+                        <a href="file:///C:/Users/Laptop/Documents/UID/keralaban.html">Banquet Halls</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/keralaoutdoor.html">Outdoor Events</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/keralaresort.html">Resorts</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/keralaeventlawn.html">Event Lawn</a>
+                        <a href="file:///C:/Users/Laptop/Documents/UID/keralapartyhall.html">Party Hall</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="file:///C:/Users/Laptop/Documents/UID/cateringproject.html">Catering</a>
+        <a href="file:///C:/Users/Laptop/Documents/UID/accessorieshomepage.html">Accessories</a>
+        <a href="file:///C:/Users/Laptop/Documents/UID/projectform.html">Sign in</a>
+        <a href="file:///C:/Users/Laptop/Documents/UID/contactproject.html">Contact</a>
+        <a href="file:///C:/Users/Laptop/Documents/UID/servicesproject.html">Services</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+
+    <div class="content">
+        <!-- Carousel Section -->
+        <div class="carousel">
+            <div class="carousel-images">
+                <img src="decimage1.jpg" alt="Decoration 1">
+                <img src="decimage2.jpg" alt="Decoration 2">
+                <img src="decimage3.jpg" alt="Decoration 3">
+                <img src="decimage4.jpg" alt="Decoration 4">
+                <img src="decimage5.jpg" alt="Decoration 5">
+            </div>
+        </div>
+        <div class="description">
+            <h2 style="text-align:center">Planning A Dream Wedding?</h2>
+        </div>
+        <p>Your vision is our blueprint. We believe every event is a unique story waiting to be told, and we're here to help you write it. From the grandest celebration to the most intimate gathering, we meticulously craft each detail, ensuring your event reflects your personal style and leaves a lasting impression on your guests. Let's collaborate to create an unforgettable experience, tailored perfectly to you. We aim to create moments that resonate deeply, crafting memories that will be cherished for years to come – a true testament to your unique story and our shared dedication.</p>
+        <div class="video-container">
+            <iframe width="800" height="350" src="https://www.youtube.com/embed/XVwHLwZrIYk?si=6i4i5oHbMz1u4Ho4" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <h2 style="color:rgba(187, 155, 189);text-align:center;font-style:italic;">THE ARTISTS BEHIND YOUR DREAM DAY</h2>
+        <div class="review-container">
+            <img src="review-1.jpg" alt="review">
+            <img src="review-2.jpg" alt="review">
+            <img src="review-3.jpg" alt="review">
+            <img src="review-4.jpg" alt="review">
+        </div>
+        <h2 style="text-align: center; color: rgba(187, 155, 189); font-style: italic; font-size: 28px;">
+            “Where Your Story Meets the World — Celebrations That Transcend Borders” 
+        </h2>
+        <!-- Testimonial Box -->
+        <div class="testimonial-box" style="position: relative;">
+            <div id="testimonial-container">
+                <div id="testimonial-text"></div>
+                <div style="flex: 1; text-align: center;">
+                    <img id="testimonial-img" src="destiwedding.jpg" alt="wedding">
+                </div>
+            </div>
+            <button onclick="showNext()" class="arrow-fixed-right">→</button>
+        </div>
+        <!-- Collage Section -->
+        <div class="collage-img">
+            <div>
+                <h3>Turning every event into a timeless story</h3>
+                <img src="collage1.jpg" alt="collage1">
+            </div>
+            <div>
+                <h3>Where style meets sparkle!</h3>
+                <img src="collage2.jpg" alt="collage2">
+            </div>
+        </div>
+    </div>
+
+   
+
+    <script>
+        // Testimonial Script (Unchanged)
+        const testimonials = [
+            {
+                title: "Desert Dreams: A Rajasthani Wedding",
+                message: `Golden sands, camel rides, and folk melodies set the tone 
+                for this unforgettable Rajasthani wedding in Jaisalmer. The bride arrived 
+                in a palanquin while the groom made his entry on a majestic horse. 
+                Every moment felt like a royal saga come to life.`,
+                quote: "A fairytale wedding in the desert — rich, colorful, and full of soul.",
+                couple: "— Akshara Chauhan & Armaan Rathore",
+                venue: "Suryagarh, Jaisalmer",
+                image: "rajasthaniwedding.jpg"
+            },
+            {
+                title: "Temple Traditions: South Indian Wedding",
+                message: `Amid the ancient temple architecture of Mahabalipuram, this wedding 
+                was filled with jasmine garlands, nadaswaram tunes, and sacred rituals. 
+                The coastal breeze and morning ceremonies added a divine charm.`,
+                quote: "It was as spiritual as it was scenic — a perfect blend of tradition and beauty.",
+                couple: "— Meenakshi Reddy & Sundar Verma",
+                venue: "Radisson Blu Temple Bay, Mahabalipuram",
+                image: "southindianwedding.jpg"
+            },
+            {
+                title: "Marathi Magic in the Sahyadris",
+                message: `A vibrant Maharashtrian wedding nestled in the lush hills of Lonavala. 
+                From the traditional mundavalya to the soulful bhondla dance, 
+                every custom was celebrated with cheer. Monsoon clouds added a romantic mist.`,
+                quote: "The serenity of the hills and the richness of our culture — unmatched!",
+                couple: "— Manjari Joshi & Shivaay Kanitkar",
+                venue: "Della Resorts, Lonavala",
+                image: "marathiwedding.jpg"
+            },
+            {
+                title: "Cultural Colours: Bengali Wedding",
+                message: `A destination wedding draped in red and gold in the City of Joy — Kolkata. 
+                Traditional alpona rangolis, dhunuchi naach, and a majestic saat paake bandha 
+                made it a cultural spectacle by the river.`,
+                quote: "It felt like a Rabindranath Tagore poem — soulful and timeless.",
+                couple: "— Adrija Das & Anirban Sengupta",
+                venue: "The Rajbari Bawali, Kolkata outskirts",
+                image: "bengaliwedding.jpg"
+            },
+            {
+                title: "Vibrance & Beats: Punjabi Wedding",
+                message: `In the mustard fields of Punjab, this wedding was a riot of color, dance, 
+                and dhol beats. With a rustic farm setting in Amritsar, guests danced till sunrise. 
+                The haldi, the phere, and the bhangra — all were unforgettable!`,
+                quote: "Energy, laughter, food, and love — we had it all!",
+                couple: "— Sunidhi Khanna & Amar Kapoor",
+                venue: "The Kothi, Amritsar",
+                image: "punjabiwedding.jpg"
+            },
+            {
+                title: "Flavours of Gujarat: A Heritage Wedding",
+                message: `Set against the backdrop of Rani ki Vav in Patan, this Gujarati wedding 
+                was rich in heritage and flavors. With a garba night under the stars and a thali 
+                feast to remember, every tradition shone bright.`,
+                quote: "A celebration of heritage, colors, and pure joy — it felt divine!",
+                couple: "— Devyani Doshi & Krunal Gandhi",
+                venue: "Rani ki Vav Heritage Grounds, Patan",
+                image: "gujaratiwedding.jpg"
+            },
+            {
+                title: "Nikkah in the Hills: Muslim Wedding",
+                message: `A serene Nikkah ceremony amidst the misty hills of Munnar. 
+                The elegance of white decor, soft qawwali music, and a spiritual atmosphere 
+                made it deeply soulful. The bride’s entrance was breathtaking, 
+                veiled under a canopy of white flowers.`,
+                quote: "Pure, peaceful, and poetic — just like our love story.",
+                couple: "— Zara Farooqi & Ayaan Malik",
+                venue: "Parakkat Nature Resorts, Munnar",
+                image: "muslimwedding.jpg"
+            },
+            {
+                title: "Chapel Vows: Christian Wedding",
+                message: `A white chapel overlooking the sea in Kerala set the stage for this dreamy 
+                Christian wedding. From exchanging vows at sunset to the floral brunch reception, 
+                everything felt like a scene from a romance novel.`,
+                quote: "The view, the vows, and the violin — it was heaven on Earth.",
+                couple: "— Veronica Sharon & Aaron Jordan",
+                venue: "The Leela, Kovalam",
+                image: "christianwedding.jpg"
+            },
+            {
+                title: "Boho Baby Shower in the Backwaters",
+                message: `A cozy boho-themed baby shower set on a private houseboat in Alleppey. 
+                Macrame decor, floral crowns, and coconut-infused delicacies created 
+                a breezy, cheerful celebration surrounded by calm waters.`,
+                quote: "It was so relaxing and thoughtful — a shower to remember forever!",
+                couple: "— Rudrani Jaisingh (Mom-to-be)",
+                venue: "Luxury Houseboat, Alleppey",
+                image: "babyshower.jpg"
+            },
+            {
+                title: "Whimsical Birthday in the Woods",
+                message: `A forest-themed birthday party in the hills of Coorg — fairy lights, 
+                rustic picnic setups, and games under the trees made it magical. 
+                Laughter echoed through the woods, and every guest left with a smile.`,
+                quote: "A birthday straight out of a storybook. It was pure joy!",
+                couple: "— Ruhi Kohli (Birthday Girl)",
+                venue: "WoodStock Resort, Coorg",
+                image: "birthdayparty.jpg"
+            }
+        ];
+
+        let currentIndex = 0;
+
+        function showTestimonial(index) {
+            const testimonial = testimonials[index];
+            document.getElementById('testimonial-text').innerHTML = `
+                <p style="font-size: 18px; line-height: 1.6; color: black;"><strong>${testimonial.title}</strong></p>
+                <p style="font-size: 16px; color: black;">${testimonial.message}</p>
+                <blockquote style="font-style: italic; color: black; margin-top: 20px;">
+                    “${testimonial.quote}”<br>
+                    <strong>${testimonial.couple}</strong>
+                </blockquote>
+                <p style="font-size: 16px; color: black; margin-top: 20px;">
+                    Venue: ${testimonial.venue}
+                </p>
+            `;
+            document.getElementById('testimonial-img').src = testimonial.image;
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % testimonials.length;
+            showTestimonial(currentIndex);
+        }
+
+        // Load the first testimonial on page load
+        showTestimonial(currentIndex);
+
+        // Carousel Script
+        let carouselIndex = 0;
+        const carouselImages = document.querySelector('.carousel-images');
+        const totalImages = document.querySelectorAll('.carousel-images img').length;
+
+        function showNextImage() {
+            carouselIndex = (carouselIndex + 1) % totalImages;
+            carouselImages.style.transform = `translateX(-${carouselIndex * 100}%)`;
+        }
+
+        // Automatically change image every 5 seconds
+        setInterval(showNextImage, 5000);
+
+        // Initialize carousel position
+        carouselImages.style.transform = `translateX(0%)`;
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destination Wedding Blocks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-purple-50 p-6">
+
+  <div class="max-w-6xl mx-auto space-y-6" id="wedding-blocks">
+
+    <!-- Block 1 -->
+    <div class="flex flex-col lg:flex-row bg-yellow-50 rounded-lg overflow-hidden shadow-lg">
+      <!-- Text -->
+      <div class="p-6 flex-1">
+        <h2 class="text-xl font-semibold italic mb-4">A Destination wedding with Aira!</h2>
+        <p class="text-gray-800 italic mb-4">
+          Destination weddings be like this! A sunflower themed Mehendi, A Hawaiian themed sangeet, A mauve delight wedding and a classic vintage reception all in the Queen of hills, Ooty...
+        </p>
+        <blockquote class="italic text-gray-700 border-l-4 border-yellow-400 pl-4 mb-2">
+          “... they have left me speechless with their work and dedication and gave me the best decor, planning at my wedding which I haven’t seen at any other wedding...”
+          <br>
+          <span class="font-bold">— Sonali & Amit</span>
+        </blockquote>
+        <p class="italic text-sm">Venue: Hotel Gem Park, Ooty</p>
+      </div>
+      <!-- Image -->
+      <div class="lg:w-1/2">
+        <img src="https://via.placeholder.com/400x500" alt="Wedding" class="w-full h-full object-cover">
+      </div>
+    </div>
+
+    <!-- Pagination Buttons -->
+    <div class="flex justify-center space-x-2 pt-6">
+      <button onclick="showBlock(0)" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">1</button>
+      <button onclick="showBlock(1)" class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">2</button>
+      <button onclick="showBlock(2)" class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">3</button>
+    </div>
+  </div>
+
+  <script>
+    const blocks = [
+      {
+        title: "A Destination wedding with Aira!",
+        desc: `Destination weddings be like this! A sunflower themed Mehendi, A Hawaiian themed sangeet, A mauve delight wedding and a classic vintage reception all in the Queen of hills, Ooty...`,
+        quote: `“… they have left me speechless with their work and dedication and gave me the best decor, planning at my wedding which I haven’t seen at any other wedding…”`,
+        author: "— Sonali & Amit",
+        venue: "Hotel Gem Park, Ooty",
+        image: "https://via.placeholder.com/400x500"
+      },
+      {
+        title: "Royal Palace Wedding in Jaipur",
+        desc: `A royal extravaganza held in a majestic Jaipur palace. The couple celebrated like royalty with elephants, traditional Rajasthani folk music, and a grand reception.`,
+        quote: `"Every guest felt like a king or queen, it was surreal!"`,
+        author: "— Aisha & Raj",
+        venue: "City Palace, Jaipur",
+        image: "https://via.placeholder.com/400x500?text=Jaipur"
+      },
+      {
+        title: "Beach Wedding in Goa",
+        desc: `Sun, sand, and vows by the waves. A dreamy beachside wedding where love met nature in perfect harmony.`,
+        quote: `"A fairytale set on the shores of Goa, unforgettable!"`,
+        author: "— Priya & Aryan",
+        venue: "Taj Exotica, Goa",
+        image: "https://via.placeholder.com/400x500?text=Goa"
+      }
+    ];
+
+    function showBlock(index) {
+      const container = document.getElementById("wedding-blocks");
+      const block = blocks[index];
+
+      container.innerHTML = `
+        <div class="flex flex-col lg:flex-row bg-yellow-50 rounded-lg overflow-hidden shadow-lg">
+          <div class="p-6 flex-1">
+            <h2 class="text-xl font-semibold italic mb-4">${block.title}</h2>
+            <p class="text-gray-800 italic mb-4">${block.desc}</p>
+            <blockquote class="italic text-gray-700 border-l-4 border-yellow-400 pl-4 mb-2">
+              “${block.quote}”
+              <br>
+              <span class="font-bold">${block.author}</span>
+            </blockquote>
+            <p class="italic text-sm">Venue: ${block.venue}</p>
+          </div>
+          <div class="lg:w-1/2">
+            <img src="${block.image}" alt="Wedding" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <div class="flex justify-center space-x-2 pt-6">
+          <button onclick="showBlock(0)" class="px-4 py-2 ${index === 0 ? 'bg-blue-500 text-white' : 'bg-gray-300 text-gray-800'} rounded">1</button>
+          <button onclick="showBlock(1)" class="px-4 py-2 ${index === 1 ? 'bg-blue-500 text-white' : 'bg-gray-300 text-gray-800'} rounded">2</button>
+          <button onclick="showBlock(2)" class="px-4 py-2 ${index === 2 ? 'bg-blue-500 text-white' : 'bg-gray-300 text-gray-800'} rounded">3</button>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>

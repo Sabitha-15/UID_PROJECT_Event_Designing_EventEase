@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Webpage</title>
+    <style>
+        body {
+            text-align: center;
+            background-color: #222;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        video {
+            width: 80%;
+            max-width: 800px;
+            display: block;
+            margin: 20px auto;
+        }
+        .youtube-container {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .youtube-container iframe {
+            width: 100%;
+            height: 450px;
+            pointer-events: none; /* Prevent interaction */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Continuous Video Playback</h1>
+
+    <!-- Local Video (Slideshow of Photos) -->
+    <video autoplay loop muted playsinline>
+        <source src="panda.jpg" type="video/jpg">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- YouTube Video (Without Controls or Logo) -->
+    <div class="youtube-container">
+        <iframe 
+            src="https://www.youtube.com/watch?v=qj-Mlygkheg?autoplay=1&loop=1&controls=0&modestbranding=1&showinfo=0&iv_load_policy=3&playlist=https://www.youtube.com/watch?v=qj-Mlygkheg" 
+            frameborder="0" 
+            allow="autoplay; encrypted-media" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</body>
+</html>

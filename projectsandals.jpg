@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management - Indian Wedding and Event Shoes, Slippers & Sandals</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+             font-style: italic;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Main Section */
+        section {
+            padding: 40px 20px;
+            margin: 0 auto;
+            max-width: 1200px;
+            background-color: white;
+        }
+
+        /* Heading Style */
+        section h2 {
+            color: #131921;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        /* Product Grid Layout - 2 Items per line */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .item {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .item h3 {
+            padding: 10px;
+            color: #333;
+            background-color: #fafafa;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0;
+            text-transform: capitalize;
+        }
+
+        .item p {
+            padding: 10px;
+            color: #888;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .item .rating {
+            color: #f3a847;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .item .rating .star {
+            color: gold;
+        }
+
+        .item .btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #f3a847;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .item .btn:hover {
+            background-color: #e0942f;
+        }
+
+        .selected {
+            background-color: #007BFF; /* Blue color for selected */
+            color: white;
+        }
+
+        /* View All Accessories Button */
+        .view-btn-container {
+            text-align: center;  /* Center align the button */
+            margin-top: 40px;
+        }
+
+        .view-btn-container .btn {
+            padding: 20px 40px;  /* Larger button size */
+            font-size: 20px;     /* Larger text */
+            background-color: #f3a847;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-btn-container .btn:hover {
+            background-color: #e0942f;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr); /* 2 items per row on tablets */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                grid-template-columns: 1fr; /* 1 item per row on small devices */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Shoes, Slippers, Sandals Section -->
+    <section id="accessories">
+        <h2>Sandals</h2>
+        <div class="container">
+            <!-- Sandal/Slipper/Shoe Items -->
+            <div class="item">
+                <img src="men_sandal1.jpg" alt="Traditional Men's Sandal">
+                <h3>Men's Sandal</h3>
+                <p>Handcrafted leather sandals perfect for weddings.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="women_sandal1.jpg" alt="Elegant Women's Sandal">
+                <h3>Elegant Women's Sandal</h3>
+                <p>Sparkling sandals with intricate designs for the bride.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="men_shoe1.jpg" alt="Classic Wedding Shoes for Men">
+                <h3>Classic Shoes for Men</h3>
+                <p>Elegant formal shoes to match your attire.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="women_heels1.jpg" alt="High Heel Wedding Shoes">
+                <h3>High Heel Shoes</h3>
+                <p>Elegant high heels for you with a touch of sparkle.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="men_slippers1.jpg" alt="Luxury Men's Slippers">
+                <h3>Luxury Men's Slippers</h3>
+                <p>Comfortable slippers with a regal touch for groom.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="women_flats1.jpg" alt="Embroidered Flats for Weddings">
+                <h3>Embroidered Flats</h3>
+                <p>Elegant flats with intricate embroidery, perfect for bridesmaids.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="men_dress_shoe1.jpg" alt="Dress Shoes for Groom">
+                <h3>Shoes</h3>
+                <p>Shiny Shoes to complement your look.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="women_wedges1.jpg" alt="Wedding Wedge Sandals for Women">
+                <h3>Wedge Sandals</h3>
+                <p>Comfortable wedge sandals for women with intricate beading.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="men_loafer1.jpg" alt="Wedding Loafers for Men">
+                <h3>Loafers for Men</h3>
+                <p>Stylish loafers that offer comfort and class for Men.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+            <div class="item">
+                <img src="women_ballet_flats1.jpg" alt="Ballet Flats for Wedding">
+                <h3>Ballet Flats</h3>
+                <p>Soft and elegant flats for a comfortable day.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this)">Select</button>
+            </div>
+
+        </div>
+
+        <!-- View All Accessories Button -->
+        <div class="view-btn-container">
+            <button class="btn">View More</button>
+        </div>
+    </section>
+
+    <script>
+        // Function to toggle selection on the button click
+        function toggleSelect(button) {
+            // Check if the button already has the 'selected' class
+            if (button.classList.contains('selected')) {
+                // If selected, remove the 'selected' class and reset button text
+                button.classList.remove('selected');
+                button.textContent = 'Select';
+            } else {
+                // If not selected, add the 'selected' class and change button text
+                button.classList.add('selected');
+                button.textContent = 'Selected';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Final Order Summary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f0f5;
+      margin: 0;
+      padding: 20px;
+      color: #4b2f8e;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #7f5a9e;
+      margin-bottom: 30px;
+    }
+    h2 {
+      color: #7f5a9e;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    .food-items {
+      margin-bottom: 30px;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .item:last-child {
+      border-bottom: none;
+    }
+    .item-name {
+      flex: 3;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .item-quantity {
+      flex: 1;
+      text-align: center;
+    }
+    .item-price {
+      flex: 1;
+      text-align: right;
+      color: #4caf50;
+      font-weight: bold;
+    }
+    .decor-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+    .decor-item {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 300px;
+    }
+    .decor-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .decor-item p {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .decor-price {
+      font-size: 1.3rem;
+      color: #4caf50;
+      margin-bottom: 10px;
+    }
+    .total {
+      text-align: right;
+      margin-top: 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .place-order {
+      display: block;
+      width: 100%;
+      margin-top: 30px;
+      padding: 15px;
+      font-size: 1.2em;
+      background: #9B7BB5;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+    .place-order:hover {
+      background: #6a8fb1;
+    }
+    .no-items {
+      text-align: center;
+      color: #999;
+      font-size: 1.2rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Final Order Summary</h1>
+
+  <h2>Food Items</h2>
+  <div class="food-items" id="food-list"></div>
+
+  <h2>Decoration Items</h2>
+  <div class="decor-container" id="decor-list"></div>
+
+  <div class="total" id="total-amount">Total: ₹0</div>
+
+  <button class="place-order" onclick="placeOrder()">Place Final Order</button>
+</div>
+
+<script>
+  // Fetch food items (unchanged)
+  let foodItems = JSON.parse(localStorage.getItem('allSelections')) || [];
+
+  // Fetch decorations from six different pages
+  let decorItems1 = JSON.parse(localStorage.getItem('selectedItemsvase')) || [];
+  let decorItems2 = JSON.parse(localStorage.getItem('selectedItemsrugs')) || [];
+  let decorItems3 = JSON.parse(localStorage.getItem('selectedItemswallart')) || [];
+  let decorItems4 = JSON.parse(localStorage.getItem('selectedItemscurtains')) || [];
+  let decorItems5 = JSON.parse(localStorage.getItem('selectedItemsflower')) || [];
+  let decorItems6 = JSON.parse(localStorage.getItem('selectedItemslights')) || [];
+
+  let allItems = [];
+
+  // Add food items (with quantity)
+  foodItems.forEach(item => {
+    allItems.push({
+      type: 'food',
+      name: item.name,
+      price: item.price * item.quantity,
+      quantity: item.quantity
+    });
+  });
+
+  // Combine all decoration items with images
+  let allDecorItems = [
+    ...decorItems1.map(item => ({ ...item, type: 'decor' })),
+    ...decorItems2.map(item => ({ ...item, type: 'decor' })),
+    ...decorItems3.map(item => ({ ...item, type: 'decor' })),
+    ...decorItems4.map(item => ({ ...item, type: 'decor' })),
+    ...decorItems5.map(item => ({ ...item, type: 'decor' })),
+    ...decorItems6.map(item => ({ ...item, type: 'decor' }))
+  ];
+
+  allDecorItems.forEach(item => {
+    allItems.push({
+      type: 'decor',
+      name: item.name,
+      price: item.price,
+      quantity: 1,
+      image: item.image
+    });
+  });
+
+  function renderOrderList() {
+    const foodContainer = document.getElementById('food-list');
+    const decorContainer = document.getElementById('decor-list');
+    const totalAmount = document.getElementById('total-amount');
+    foodContainer.innerHTML = '';
+    decorContainer.innerHTML = '';
+
+    if (allItems.length === 0) {
+      foodContainer.innerHTML = '<div class="no-items">No food items selected.</div>';
+      decorContainer.innerHTML = '<div class="no-items">No decoration items selected.</div>';
+      totalAmount.textContent = 'Total: ₹0';
+      return;
+    }
+
+    let total = 0;
+    let hasFood = false;
+    let hasDecor = false;
+
+    allItems.forEach(item => {
+      if (item.type === 'food') {
+        hasFood = true;
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+          <div class="item-name">${item.name}</div>
+          <div class="item-quantity">x${item.quantity}</div>
+          <div class="item-price">₹${item.price}</div>
+        `;
+        foodContainer.appendChild(div);
+      } else if (item.type === 'decor') {
+        hasDecor = true;
+        const div = document.createElement('div');
+        div.className = 'decor-item';
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <p>${item.name}</p>
+          <div class="decor-price">₹${item.price}</div>
+        `;
+        decorContainer.appendChild(div);
+      }
+      total += item.price;
+    });
+
+    if (!hasFood) {
+      foodContainer.innerHTML = '<div class="no-items">No food items selected.</div>';
+    }
+    if (!hasDecor) {
+      decorContainer.innerHTML = '<div class="no-items">No decoration items selected.</div>';
+    }
+
+    totalAmount.textContent = `Total: ₹${total}`;
+  }
+
+  function placeOrder() {
+    if (allItems.length === 0) {
+      alert("No items selected to place an order.");
+      return;
+    }
+
+    alert("🎉 Thank you! Your combined order has been placed.");
+    localStorage.removeItem('allSelections');
+    localStorage.removeItem('selectedItemsvase');
+    localStorage.removeItem('selectedItemsrugs');
+    localStorage.removeItem('selectedItemswallart');
+    localStorage.removeItem('selectedItemscurtains');
+    localStorage.removeItem('selectedItemsflower');
+    localStorage.removeItem('selectedItemslights');
+    allItems = [];
+    renderOrderList();
+  }
+
+  renderOrderList();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Music Collection Form</title>
+<style>
+body {
+font-family: Arial;
+background-color: #f4f4f4;
+text-align: center;
+}
+h2 {
+color: #333;
+}
+form {
+width: 50%;
+margin: 0 auto;
+background: #fff;
+padding: 20px;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 10px;
+}
+th, td {
+border: 1px solid black;
+padding: 10px;
+font-size: 16px;
+text-align: left;
+}
+th {
+background-color: #4CAF50;
+color: white;
+}
+tr:nth-child(even) {
+background-color: #f2f2f2;
+        }
+tr:nth-child(odd) {
+background-color: #dff0d8;
+        }
+input[type="text"], input[type="number"] {
+width: 95%;
+padding: 8px;
+margin: 4px 0;
+border: 1px solid #ccc;
+border-radius: 4px;
+ }
+input[type="submit"], input[type="reset"] {
+background-color: #4CAF50;
+color: white;
+border: none;
+ padding: 10px 15px;
+margin-top: 10px;
+border-radius: 4px;
+font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h2>Music Collection Form</h2>
+
+<form action="submit.php" method="post">
+<table>
+<tr>
+<th>Title</th>
+<th>Artist</th>
+<th>Year</th>
+</tr>
+<tr>
+<td><input type="text" name="title1" required></td>
+<td><input type="text" name="artist1" required></td>
+<td><input type="number" name="year1" required></td>
+</tr>
+<tr>
+<td><input type="text" name="title2"></td>
+<td><input type="text" name="artist2"></td>
+<td><input type="number" name="year2"></td>
+</tr>
+<tr>
+<td><input type="text" name="title3"></td>
+<td><input type="text" name="artist3"></td>
+<td><input type="number" name="year3"></td>
+</tr>
+<tr>
+<td><input type="text" name="title4"></td>
+<td><input type="text" name="artist4"></td>
+<td><input type="number" name="year4"></td>
+</tr>
+</table>  
+<input type="submit" value="Submit">
+<input type="reset" value="Reset">
+</form>
+
+</body>
+</html>

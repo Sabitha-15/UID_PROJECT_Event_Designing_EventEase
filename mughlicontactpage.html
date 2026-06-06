@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Contact Us - Royal Coastal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-style: italic;
+            margin: 0;
+            padding: 0;
+            background-color: rgb(183,138,192,0.5);
+            color: #4b2f8e;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f8e3e8;
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+            color: #4b2f8e;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #4b2f8e;
+            border-bottom: 2px solid #4b2f8e;
+            padding-bottom: 5px;
+        }
+        .restaurant-details,
+        .contact-form,
+        .radio-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #FFF0F5;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #F6C1C1;
+        }
+        .restaurant-details p,
+        .contact-form p {
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form input[type="tel"],
+        .contact-form button {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .contact-form button {
+            background-color: #4b2f8e;
+            color: #fff;
+            cursor: pointer;
+            border: none;
+            font-size: 1.1em;
+        }
+        .contact-form button:hover {
+            background-color: #7f5a9e;
+        }
+        .menu-button {
+            background-color: #4b2f8e;
+            color: white;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            text-align: center;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            transition: background-color 0.3s;
+        }
+        .menu-button:hover {
+            background-color: #7f5a9e;
+        }
+        .radio-section {
+            margin-top: 20px;
+        }
+        .radio-section label {
+            font-size: 1em;
+            margin-right: 15px;
+        }
+        .radio-section input {
+            margin-right: 5px;
+        }
+        .footer {
+            text-align: center;
+            font-size: 1em;
+            margin-top: 30px;
+            color: #777;
+        }
+        .submit-button {
+            background-color: #4b2f8e;
+            color: white;
+            font-size: 1.1em;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background-color 0.3s;
+        }
+        .submit-button:hover {
+            background-color: #7f5a9e;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            h2 {
+                font-size: 1.3em;
+            }
+            .contact-form input[type="text"],
+            .contact-form input[type="email"],
+            .contact-form input[type="tel"],
+            .contact-form button,
+            .menu-button,
+            .submit-button {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Us</h1>
+
+        <!-- Restaurant Details Section -->
+        <div class="restaurant-details">
+            <h2>Restaurant Details</h2>
+            <p>Name: Ayaan Malik</p>
+            <p>Email: <a href="mailto:ayaanmalik22@gmail.com">ayaanmalik22@gmail.com</a></p>
+            <p>Phone: <a href="tel:+912124569830">+912124569830</a></p>
+            <p>Address: Connaught Place, South Delhi, India</p>
+        </div>
+
+        <!-- Contact Form Section -->
+        <div class="contact-form">
+            <h2>Get In Touch</h2>
+            <p>Please fill in the form below and we will get back to you shortly.</p>
+
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                <label for="email">Your Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <label for="phone">Your Phone Number:</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+            </form>
+        </div>
+
+        <!-- Menu Button -->
+        <button class="menu-button" onclick="window.location.href='file:///C:/Users/Laptop/Documents/UID/mmenu.html'">View Our Menu</button>
+
+        <!-- Radio Button Section -->
+        <div class="radio-section">
+            <h2>Choose Your Preferences</h2>
+            <p>Experience the true essence of our culinary expertise — let your taste buds be the judge!</p>
+            <form id="preferencesForm">
+                <label for="seekh_kebab"><input type="checkbox" id="seekh_kebab" name="preference" value="Seekh Kebab"> Seekh Kebab</label><br>
+                <label for="hummus_with_pita"><input type="checkbox" id="hummus_with_pita" name="preference" value="Hummus with Pita"> Hummus with Pita</label><br>
+                <label for="chicken_malai_tikka"><input type="checkbox" id="chicken_malai_tikka" name="preference" value="Chicken Malai Tikka"> Chicken Malai Tikka</label><br>
+                <label for="shami_kebab"><input type="checkbox" id="shami_kebab" name="preference" value="Shami Kebab"> Shami Kebab</label><br>
+                <label for="murg_malai_seekh"><input type="checkbox" id="murg_malai_seekh" name="preference" value="Murg Malai Seekh"> Murg Malai Seekh</label><br>
+                <label for="chicken_biryani"><input type="checkbox" id="chicken_biryani" name="preference" value="Chicken Biryani"> Chicken Biryani</label><br>
+                <label for="mutton_korma"><input type="checkbox" id="mutton_korma" name="preference" value="Mutton Korma"> Mutton Korma</label><br>
+                <label for="kashmiri_yakhni"><input type="checkbox" id="kashmiri_yakhni" name="preference" value="Kashmiri Yakhni"> Kashmiri Yakhni</label><br>
+                <label for="mughlai_chicken_korma"><input type="checkbox" id="mughlai_chicken_korma" name="preference" value="Mughlai Chicken Korma"> Mughlai Chicken Korma</label><br>
+                <label for="shahi_paneer"><input type="checkbox" id="shahi_paneer" name="preference" value="Shahi Paneer"> Shahi Paneer</label><br>
+                <label for="mughlai_pulao"><input type="checkbox" id="mughlai_pulao" name="preference" value="Mughlai Pulao"> Mughlai Pulao</label><br>
+                <label for="paratha"><input type="checkbox" id="paratha" name="preference" value="Paratha"> Paratha</label><br>
+                <label for="rumali_roti"><input type="checkbox" id="rumali_roti" name="preference" value="Rumali Roti"> Rumali Roti</label><br>
+                <label for="shahi_tukda"><input type="checkbox" id="shahi_tukda" name="preference" value="Shahi Tukda"> Shahi Tukda</label><br>
+                <label for="phirni"><input type="checkbox" id="phirni" name="preference" value="Phirni"> Phirni</label><br>
+            </form>
+        </div>
+
+        <!-- Final Submit Button at the End -->
+        <button class="submit-button" type="submit" form="contactForm">Submit</button>
+
+        <!-- Footer Section -->
+        <div class="footer">
+            <p>For more information, feel free to contact us at any time.</p>
+            <p>© 2025 Royal Mughalai Catering</p>
+        </div>
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault(); // Prevent default form submission
+            const name = document.getElementById('name').value.trim();
+            if (name) {
+                alert(`Thank you, ${name}! Your details have been submitted successfully.`);
+            } else {
+                alert('Please enter your name before submitting.');
+            }
+        }
+    </script>
+</body>
+</html>

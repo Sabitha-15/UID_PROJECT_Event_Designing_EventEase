@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Summary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8e3e8;
+      padding: 30px;
+      margin: 0;
+    }
+    h1 {
+      text-align: center;
+      color: #4a3b57;
+      margin-bottom: 20px;
+    }
+    .main-container {
+      background-color: rgba(183, 138, 192, 0.5);
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 1000px;
+      margin: auto;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .item {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .item img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .item-name { font-weight: bold; font-size: 1.1rem; color: #5a496e; }
+    .item-price { color: #4caf50; font-weight: bold; margin-top: 5px; }
+
+    #total-price {
+      text-align: right;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #4a3b57;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    form input, form textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    form textarea { resize: vertical; height: 100px; }
+    .submit-btn {
+      background: #a55edc;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+    }
+ footer {
+            background-color: rgb(183, 138, 192, 0.9); /* Slightly darker lavender */
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+  </style>
+</head>
+<body>
+  <h1>Booking Summary</h1>
+  <div class="main-container">
+    <div class="summary" id="summary-container"></div>
+    <div id="total-price">Estimated Total: ₹0</div>
+
+    <form id="booking-form">
+      <h2 style="text-align: center; color: #5a496e;">Complete Your Booking</h2>
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="text" name="address" placeholder="Shipping Address" required>
+      <textarea name="message" placeholder="Your message (optional)"></textarea>
+      <button type="submit" class="submit-btn">Book Now</button>
+    </form>
+  </div>
+
+  <script>
+    const items = JSON.parse(localStorage.getItem('selectedItems')) || [];
+    const container = document.getElementById('summary-container');
+    const totalDiv = document.getElementById('total-price');
+    let total = 0;
+
+    items.forEach(item => {
+      total += item.price;
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <img src="https://via.placeholder.com/220x150?text=${encodeURIComponent(item.name)}" alt="${item.name}">
+        <div class="item-name">${item.name}</div>
+        <div class="item-price">₹${item.price.toFixed(2)}</div>
+      `;
+      container.appendChild(div);
+    });
+
+    // Update the total price in the DOM
+    totalDiv.textContent = Estimated Total: ₹${total.toFixed(2)};
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Your booking has been submitted! Thank you.');
+      localStorage.removeItem('selectedItems');
+      e.target.reset();
+      container.innerHTML = '';
+      totalDiv.textContent = 'Estimated Total: ₹0';
+    });
+  </script>
+ <footer>
+        <p>&copy; 2025 Dhvani-Elegance in Every Detail.</p>
+    </footer>
+</body>
+</html>

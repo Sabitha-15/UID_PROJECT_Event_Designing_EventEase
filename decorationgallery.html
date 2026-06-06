@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Decoration Video Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      background: black;
+    }
+
+    .navbar {
+      background-color: rgb(183,138,192,1);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 24px;
+      font-weight: 600;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    .navbar-title {
+      font-size: 26px;
+      font-style: italic;
+    }
+
+    .nav-button {
+      background-color: rgb(248,227,232,0.3);
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .nav-button:hover {
+      background-color: #7b4397;
+      transform: scale(1.05);
+    }
+
+    #video-container {
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .next-arrow {
+      position: fixed;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      background-color: #9B7BB5;
+      border: none;
+      border-radius: 50%;
+      padding: 18px;
+      cursor: pointer;
+      z-index: 2000;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+
+    .next-arrow:hover {
+      background-color: #7b4397;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .next-arrow::before {
+      content: '➔';
+      font-size: 26px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="navbar-title">Decoration Video Gallery</div>
+    <button class="nav-button" onclick="location.href='decoration.html'">Decoration Page</button>
+  </div>
+
+  <div id="video-container"></div>
+
+  <button class="next-arrow" onclick="nextVideo()"></button>
+
+  <script>
+    const videos = [
+
+      "<video src='video2.mp4' autoplay muted loop></video>",
+      "<video src='video3.mp4' autoplay muted loop></video>"
+    ];
+
+    let currentIndex = 0;
+
+    function loadVideo(index) {
+      const container = document.getElementById('video-container');
+      container.innerHTML = videos[index];
+    }
+
+    function nextVideo() {
+      currentIndex = (currentIndex + 1) % videos.length;
+      loadVideo(currentIndex);
+    }
+
+    loadVideo(currentIndex);
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'f' || event.key === 'F') {
+        const container = document.getElementById('video-container');
+        if (container.requestFullscreen) container.requestFullscreen();
+        else if (container.webkitRequestFullscreen) container.webkitRequestFullscreen();
+        else if (container.msRequestFullscreen) container.msRequestFullscreen();
+      }
+    });
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme-Based Decor Packages</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .themes {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .theme-card {
+            background-color: white;
+            width: 250px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .theme-card:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .theme-title {
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+
+        .theme-video {
+            margin-top: 20px;
+            max-width: 80%;
+            height: 250px;
+        }
+
+        .slider {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .color-sample {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .color-sample div {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        .color-picker {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .color-picker label {
+            font-weight: bold;
+        }
+
+        .room-container {
+            margin-top: 30px;
+            width: 80%;
+            height: 300px;
+            border: 2px solid #ccc;
+            position: relative;
+            background-color: #ecf0f1;
+        }
+
+        .decor-item {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #2ecc71;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .controls {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Choose a Theme for Your Decor</h1>
+
+        <!-- Theme Cards -->
+        <div class="themes">
+            <div class="theme-card" id="rajasthani">
+                <img src="https://via.placeholder.com/250x150?text=Rajasthani" alt="Royal Rajasthani Theme">
+                <div class="theme-title">Royal Rajasthani</div>
+            </div>
+            <div class="theme-card" id="boho">
+                <img src="https://via.placeholder.com/250x150?text=Boho+Chic" alt="Boho Chic Theme">
+                <div class="theme-title">Boho Chic</div>
+            </div>
+            <div class="theme-card" id="pastel">
+                <img src="https://via.placeholder.com/250x150?text=Pastel+Garden" alt="Pastel Garden Theme">
+                <div class="theme-title">Pastel Garden</div>
+            </div>
+            <div class="theme-card" id="minimalist">
+                <img src="https://via.placeholder.com/250x150?text=Minimalist+Luxe" alt="Minimalist Luxe Theme">
+                <div class="theme-title">Minimalist Luxe</div>
+            </div>
+            <div class="theme-card" id="bollywood">
+                <img src="https://via.placeholder.com/250x150?text=Bollywood+Glam" alt="Bollywood Glam Theme">
+                <div class="theme-title">Bollywood Glam</div>
+            </div>
+            <div class="theme-card" id="temple">
+                <img src="https://via.placeholder.com/250x150?text=South+Indian+Temple" alt="South Indian Temple Style">
+                <div class="theme-title">South Indian Temple Style</div>
+            </div>
+        </div>
+
+        <div class="theme-details">
+            <h2 id="theme-name">Select a Theme</h2>
+            <div class="theme-video">
+                <video id="theme-video" controls>
+                    <source id="theme-video-source" src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div class="color-sample" id="color-sample"></div>
+
+            <div class="color-picker" id="color-picker">
+                <label for="color1">Primary Color:</label>
+                <input type="color" id="color1" name="color1" value="#9b1b30">
+                <label for="color2">Secondary Color:</label>
+                <input type="color" id="color2" name="color2" value="#f1c40f">
+                <label for="color3">Accent Color:</label>
+                <input type="color" id="color3" name="color3" value="#2c3e50">
+            </div>
+
+            <div class="slider">
+                <input type="range" min="1" max="100" value="50" class="slider" id="decor-slider">
+                <p>Decor Intensity: <span id="slider-value">50</span>%</p>
+            </div>
+        </div>
+
+        <div class="room-container" id="room-container">
+            <!-- Decor items will be displayed here -->
+        </div>
+
+        <div class="controls">
+            <button id="save">Save Your Theme</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeCards = document.querySelectorAll('.theme-card');
+            const themeName = document.getElementById('theme-name');
+            const themeVideo = document.getElementById('theme-video');
+            const themeVideoSource = document.getElementById('theme-video-source');
+            const colorSample = document.getElementById('color-sample');
+            const slider = document.getElementById('decor-slider');
+            const sliderValue = document.getElementById('slider-value');
+            const color1Picker = document.getElementById('color1');
+            const color2Picker = document.getElementById('color2');
+            const color3Picker = document.getElementById('color3');
+            const roomContainer = document.getElementById('room-container');
+
+            const themes = {
+                rajasthani: {
+                    name: "Royal Rajasthani",
+                    videoSrc: "https://www.w3schools.com/html/mov_bbb.mp4",
+                    colors: ['#9b1b30', '#f1c40f', '#2c3e50'],
+                },
+                boho: {
+                    name: "Boho Chic",
+                    videoSrc: "https://www.w3schools.com/html/movie.mp4",
+                    colors: ['#e67e22', '#f39c12', '#d35400'],
+                },
+                pastel: {
+                    name: "Pastel Garden",
+                    videoSrc: "https://www.w3schools.com/html/movie.mp4",
+                    colors: ['#f8c1d1', '#a8e0d9', '#f1c8fc'],
+                },
+                minimalist: {
+                    name: "Minimalist Luxe",
+                    videoSrc: "https://www.w3schools.com/html/movie.mp4",
+                    colors: ['#95a5a6', '#ecf0f1', '#34495e'],
+                },
+                bollywood: {
+                    name: "Bollywood Glam",
+                    videoSrc: "https://www.w3schools.com/html/movie.mp4",
+                    colors: ['#e74c3c', '#f1c40f', '#8e44ad'],
+                },
+                temple: {
+                    name: "South Indian Temple Style",
+                    videoSrc: "https://www.w3schools.com/html/movie.mp4",
+                    colors: ['#2e8b57', '#d4af37', '#f7f7f7'],
+                }
+            };
+
+            themeCards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const selectedTheme = e.target.closest('.theme-card').id;
+                    updateTheme(selectedTheme);
+                });
+            });
+
+            function updateTheme(themeKey) {
+                const theme = themes[themeKey];
+                themeName.innerText = theme.name;
+                themeVideoSource.src = theme.videoSrc;
+                themeVideo.load();
+
+                colorSample.innerHTML = '';
+                theme.colors.forEach(color => {
+                    const colorDiv = document.createElement('div');
+                    colorDiv.style.backgroundColor = color;
+                    colorDiv.style.borderRadius = '5px';
+                    colorDiv.style.width = '50px';
+                    colorDiv.style.height = '50px';
+                    colorSample.appendChild(colorDiv);
+                });
+
+                color1Picker.value = theme.colors[0];
+                color2Picker.value = theme.colors[1];
+                color3Picker.value = theme.colors[2];
+
+                // Update room background color
+                roomContainer.style.backgroundColor = theme.colors[0];
+            }
+
+            color1Picker.addEventListener('input', updateColorSample);
+            color2Picker.addEventListener('input', updateColorSample);
+            color3Picker.addEventListener('input', updateColorSample);
+
+            function updateColorSample() {
+                const newColors = [color1Picker.value, color2Picker.value, color3Picker.value];
+                colorSample.innerHTML = '';
+                newColors.forEach(color => {
+                    const colorDiv = document.createElement('div');
+                    colorDiv.style.backgroundColor = color;
+                    colorDiv.style.borderRadius = '5px';
+                    colorDiv.style.width = '50px';
+                    colorDiv.style.height = '50px';
+                    colorSample.appendChild(colorDiv);
+                });
+                roomContainer.style.backgroundColor = color1Picker.value;
+            }
+
+            slider.addEventListener('input', () => {
+                sliderValue.innerText = slider.value;
+                updateDecorItems(slider.value);
+            });
+
+            function updateDecorItems(intensity) {
+                roomContainer.innerHTML = ''; // Clear current items
+                const numItems = Math.ceil(intensity / 10); // Number of items based on slider value
+
+                for (let i = 0; i < numItems; i++) {
+                    const decorItem = document.createElement('div');
+                    decorItem.classList.add('decor-item');
+                    decorItem.style.left = `${Math.random() * 80}%`;
+                    decorItem.style.top = `${Math.random() * 80}%`;
+                    roomContainer.appendChild(decorItem);
+                }
+            }
+
+            document.getElementById('save').addEventListener('click', () => {
+                alert('Theme Saved!');
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<head>
+    <title>Restaurant Menu</title>
+    <style>
+        body {
+            background-image: url('res.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: 'Arial';
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+     .menu-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        h1 {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .menu-section {
+            min-width: 300px;
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: bold;
+            border-bottom: 2px solid white;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        th, td {
+            border: 1px solid white;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+        }
+
+        td {
+            text-align: left;
+        }
+        td:last-child {
+            text-align: right;
+            font-weight: bold;
+    }
+    </style>
+</head>
+<body>
+
+    <h1>Our Exquisite Menu</h1>
+    <div class="menu-container">
+        <div class="menu-section">
+            <h2>Heavy Meal</h2>
+            <table>
+                <tr><th>Item</th><th>Price ($)</th></tr>
+                <tr><td>Fried Rice</td><td>12.5</td></tr>
+                <tr><td>Spaghetti</td><td>10.5</td></tr>
+                <tr><td>Black Pepper Chicken</td><td>9.5</td></tr>
+                <tr><td>Spicy Salted Calamari</td><td>20.5</td></tr>
+                <tr><td>Chicken Steak</td><td>9.0</td></tr>
+                <tr><td>Beef Steak</td><td>24.5</td></tr>
+            </table>
+        </div>
+        <div class="menu-section">
+            <h2>Special Menu</h2>
+            <table>
+                <tr><th>Item</th><th>Price ($)</th></tr>
+                <tr><td>Pasta</td><td>22.5</td></tr>
+                <tr><td>Ramen</td><td>21.5</td></tr>
+                <tr><td>Chicken Soup</td><td>20.5</td></tr>
+                <tr><td>Pork Steak</td><td>25.5</td></tr>
+            </table>
+        </div>
+        <div class="menu-section">
+            <h2>Drinks</h2>
+            <table>
+                <tr><th>Item</th><th>Price ($)</th></tr>
+                <tr><td>Granita</td><td>18.5</td></tr>
+                <tr><td>Macchiato</td><td>16.5</td></tr>
+                <tr><td>Lagrona Christi</td><td>19.5</td></tr>
+                <tr><td>Avocado Juice</td><td>9.5</td></tr>
+                <tr><td>Mango Juice</td><td>10.5</td></tr>
+                <tr><td>Mineral Water</td><td>6.5</td></tr>
+            </table>
+        </div>
+        <div class="menu-section">
+            <h2>Desserts</h2>
+            <table>
+                <tr><th>Item</th><th>Price ($)</th></tr>
+                <tr><td>Chocolate Pudding Cake</td><td>10.5</td></tr>
+                <tr><td>Mango Cheesecake</td><td>12.5</td></tr>
+                <tr><td>Strawberry Cheesecake</td><td>15.5</td></tr>
+                <tr><td>Italian Waffles</td><td>8.5</td></tr>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

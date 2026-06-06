@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vases Collection</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8e3e8;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      background-color: rgba(183, 138, 192, 0.5);
+      color: white;
+      padding: 20px;
+      margin: 0;
+      font-size: 2.5rem;
+    }
+      .container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 20px; justify-items: center; }
+
+    .item {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 300px;
+    }
+    .item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .item p {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .price {
+      font-size: 1.3rem;
+      color: #4caf50;
+      margin-bottom: 10px;
+    }
+    .select-btn {
+      padding: 10px 20px;
+      background-color: rgb(183, 138, 192);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .select-btn:hover {
+      background-color: rgb(163, 118, 172);
+    }
+    .view-selected-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: rgb(183, 138, 192);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .view-selected-btn:hover {
+      background-color: rgb(163, 118, 172);
+    }
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(183, 138, 192, 0.5);
+      color: white;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vases Collection</h1>
+  <div class="container" id="items-container"></div>
+  <button class="view-selected-btn" onclick="window.location.href='selected-vases.html'">View Selected Items</button>
+  <div class="footer">
+    <p>© 2025 Dhvani-Elegance in Every Detail.</p>
+  </div>
+  <script>
+    // Array of items with their details (including images)
+    const items = [
+      { name: "Ceramic Vase", price: 300, image: "ceramicvase.jpg" },
+      { name: "Glass Vase", price: 500, image: "glassvase.jpg" },
+      { name: "Wooden Vase", price: 400, image: "woodenvase.jpg" },
+      { name: "Metallic Vase", price: 650, image: "mettalicvase.jpg" },
+      { name: "Hand-Painted Vase", price: 890, image: "handpaintedvase.jpg" },
+      { name: "Colorful Vase", price: 1000, image: "colorfulvase.jpg" }
+    ];
+
+    const container = document.getElementById('items-container');
+
+    // Render all items
+    items.forEach(item => {
+      const itemElement = document.createElement('div');
+      itemElement.classList.add('item');
+      itemElement.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <p>${item.name}</p>
+        <div class="price">₹${item.price}</div>
+        <button class="select-btn" onclick='selectItem(${JSON.stringify(item)})'>Select</button>
+      `;
+      container.appendChild(itemElement);
+    });
+
+    // Function to select an item and save to localStorage
+    function selectItem(item) {
+      let selectedItems = JSON.parse(localStorage.getItem('selectedItemsvase')) || [];
+      if (!selectedItems.some(selected => selected.name === item.name)) {
+        selectedItems.push(item);
+        localStorage.setItem('selectedItemsvase', JSON.stringify(selectedItems));
+        alert(`${item.name} has been added to your selection!`);
+      } else {
+        alert(`${item.name} is already selected.`);
+      }
+    }
+  </script>
+</body>
+</html>

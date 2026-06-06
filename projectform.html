@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign Up Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-image: url(signinbackground.jpg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+background-repeat:no-repeat;
+background-size:cover;
+        }
+
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-spacing: 10px;
+        }
+
+        td {
+            padding: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        input[type="submit"] {
+            background-color: rgb(187,155,189);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        input[type="submit"]:hover {
+            background-color: rgb(183,138,192);
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .social-button, .guest-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .social-button img {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        .social-button:hover, .guest-button:hover {
+            background-color:rgb(183,138,192);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2 style="text-align: center; color: rgb(183,138,192);">Sign Up</h2>
+        <form>
+            <table>
+                <tr>
+                    <td><label for="name">Enter your name:</label></td>
+                    <td><input type="text" id="name" name="name"></td>
+                </tr>
+                <tr>
+                    <td><label for="phone">Phone Number:</label></td>
+                    <td><input type="tel" id="phone" name="phone" placeholder="1234-567-897"></td>
+                </tr>
+                <tr>
+                    <td><label for="email">Email ID:</label></td>
+                    <td><input type="email" id="email" name="email"></td>
+                </tr>
+                <tr>
+                    <td><label for="password">Password:</label></td>
+                    <td><input type="password" id="password" name="password"></td>
+                </tr>
+                <tr>
+                    <td><label for="role">User Role:</label></td>
+                    <td>
+                        <select id="role" name="role">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <label><input type="checkbox" id="remember" name="remember"> Remember Me</label>
+                    </td>
+                </tr>
+            </table>
+          <div style="text-align: center; margin-top: 15px;">
+    <a href="project 5.html" style="text-decoration: none;">
+        <input type="submit" value="Submit">
+    </a>
+</div>
+        </form>
+        <div class="social-login">
+            <a href="https://accounts.google.com/o/oauth2/auth?client_id=YOUR_ACTUAL_CLIENT_ID&redirect_uri=YOUR_ACTUAL_REDIRECT_URI&scope=email%20profile&response_type=code&access_type=offline&prompt=select_account" class="social-button">
+                <img src="https://www.google.com/favicon.ico" alt="Google Icon">
+                Continue with Google
+            </a>
+            <a href="https://www.facebook.com" class="social-button">
+                <img src="https://www.facebook.com/favicon.ico" alt="Facebook Icon">
+                Continue with Facebook
+            </a>
+            <a href="file:///C:/Users/Laptop/Documents/UID/project%205.html" class="guest-button">Sign in as Guest</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Top Banquet Halls in Udaipur</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;700&display=swap');
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #F9E4BC;
+      color: #F9E4BC;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      font-size: 42px;
+      margin-top: 20px;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      text-shadow: 2px 2px 15px rgba(255, 215, 0, 0.4);
+      color: white;
+    }
+
+    .image-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .image-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #1e293b;
+    }
+
+    .image-card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .overlay {
+      padding: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #e3c07b;
+      text-align: center;
+      background: rgba(255, 215, 0, 0.15);
+      backdrop-filter: blur(10px);
+      width: 100%;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+      transition: background 0.3s ease;
+    }
+
+    .image-card:hover .overlay {
+      background: rgba(255, 215, 0, 0.3);
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 18px;
+      text-shadow: 1px 1px 5px rgba(255, 215, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Discover the Finest Banquet Halls in Udaipur</h2>
+  <div class="image-container" id="imageContainer"></div>
+
+  <script>
+    const places = [
+      { name: "The Leela Palace", img: "leela.jpg", link: "https://www.google.com/maps/search/The+Leela+Palace+banquet+hall+Udaipur/" },
+      { name: "Fatehgarh Palace", img: "fatehgarh.jpg", link: "https://www.google.com/maps/search/Fatehgarh+Palace+banquet+hall+Udaipur/" },
+      { name: "Ramada Udaipur Resort & Spa", img: "ramada.jpg", link: "https://www.google.com/maps/search/Ramada+Udaipur+banquet+hall/" },
+      { name: "Radisson Blu Udaipur", img: "radisson.jpg", link: "https://www.google.com/maps/search/Radisson+Blu+banquet+hall+Udaipur/" },
+      { name: "The Ananta Udaipur", img: "ananta.jpg", link: "https://www.google.com/maps/search/The+Ananta+banquet+hall+Udaipur/" },
+      { name: "Chunda Palace", img: "chunda.jpg", link: "https://www.google.com/maps/search/Chunda+Palace+banquet+hall+Udaipur/" }
+    ];
+
+    const container = document.getElementById("imageContainer");
+
+    places.forEach(place => {
+      const link = document.createElement("a");
+      link.href = place.link;
+      link.target = "_blank";
+      link.classList.add("image-card");
+
+      const img = document.createElement("img");
+      img.src = place.img;
+      img.alt = place.name;
+
+      const overlay = document.createElement("div");
+      overlay.classList.add("overlay");
+      overlay.textContent = place.name;
+
+      link.appendChild(img);
+      link.appendChild(overlay);
+      container.appendChild(link);
+    });
+  </script>
+
+  <footer>Designed with Elegance ✨ Celebrate Royalty in Udaipur</footer>
+</body>
+</html>

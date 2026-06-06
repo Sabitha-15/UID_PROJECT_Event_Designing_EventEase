@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Event Album</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header */
+    header {
+      background-color: #fff;
+      padding: 20px 40px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .logo span {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .site-title {
+      text-align: center;
+      width: 100%;
+      margin-top: 10px;
+      font-size: 1.8rem;
+      color: #444;
+    }
+
+    /* Main container */
+    .album-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .album-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      padding: 30px;
+      border-bottom: 1px solid #ddd;
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .album-row > .carousel,
+    .album-row > .testimonial {
+      flex: 1;
+    }
+
+    .carousel {
+      position: relative;
+      max-width: 450px;
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fff;
+    }
+
+    .carousel img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .carousel img.active {
+      display: block;
+    }
+
+    .buttons {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      padding: 0 10px;
+    }
+
+    .carousel:hover .buttons {
+      opacity: 1;
+    }
+
+    .arrow {
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .testimonial {
+      padding: 0 20px;
+    }
+
+    .testimonial h3 {
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      color: #666;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background-color: #fff;
+      border-top: 1px solid #ddd;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    @media (max-width: 768px) {
+      .album-row {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .testimonial {
+        padding-top: 10px;
+      }
+
+      .site-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Logo">
+    <span>Memoria</span>
+  </div>
+  <div class="site-title">Interactive Event Album</div>
+</header>
+
+<!-- Main content -->
+<div class="album-container">
+
+  <!-- Album 1 -->
+  <div class="album-row">
+    <div class="carousel" id="carousel1" onclick="nextImage(1)">
+      <img src="https://source.unsplash.com/400x250/?wedding,1" class="active" alt="Bride and groom walking down the aisle">
+      <img src="https://source.unsplash.com/400x250/?wedding,2" alt="Wedding ceremony moment">
+      <img src="https://source.unsplash.com/400x250/?wedding,3" alt="Wedding dinner reception scene">
+      <div class="buttons">
+        <button class="arrow" onclick="prevImage(1); event.stopPropagation();">&#10094;</button>
+        <button class="arrow" onclick="nextImage(1); event.stopPropagation();">&#10095;</button>
+      </div>
+    </div>
+    <div class="testimonial">
+      <h3>Wedding Celebration</h3>
+      <p>"This website truly made our big day feel even more magical and memorable. From the very beginning, everything was organized with such care and attention to detail. The user-friendly design allowed our guests to relive each special moment with ease."</p>
+    </div>
+  </div>
+
+  <!-- Album 2 -->
+  <div class="album-row">
+    <div class="carousel" id="carousel2" onclick="nextImage(2)">
+      <img src="https://source.unsplash.com/400x250/?birthday,1" class="active" alt="Birthday cake moment">
+      <img src="https://source.unsplash.com/400x250/?birthday,2" alt="Birthday friends celebration">
+      <img src="https://source.unsplash.com/400x250/?birthday,3" alt="Decorated birthday party room">
+      <div class="buttons">
+        <button class="arrow" onclick="prevImage(2); event.stopPropagation();">&#10094;</button>
+        <button class="arrow" onclick="nextImage(2); event.stopPropagation();">&#10095;</button>
+      </div>
+    </div>
+    <div class="testimonial">
+      <h3>Birthday Bash</h3>
+      <p>"We had such a joyful and unforgettable party! Thanks to this amazing website, we were able to preserve those memories beautifully. It feels like flipping through a real album!"</p>
+    </div>
+  </div>
+
+  <!-- Album 3 -->
+  <div class="album-row">
+    <div class="carousel" id="carousel3" onclick="nextImage(3)">
+      <img src="https://source.unsplash.com/400x250/?concert,1" class="active" alt="Band performing on stage">
+      <img src="https://source.unsplash.com/400x250/?concert,2" alt="Crowd enjoying live concert">
+      <img src="https://source.unsplash.com/400x250/?concert,3" alt="Guitarist rocking the night">
+      <div class="buttons">
+        <button class="arrow" onclick="prevImage(3); event.stopPropagation();">&#10094;</button>
+        <button class="arrow" onclick="nextImage(3); event.stopPropagation();">&#10095;</button>
+      </div>
+    </div>
+    <div class="testimonial">
+      <h3>Music Night</h3>
+      <p>"The energy, the vibe, the music—it was an experience we’ll never forget. Thanks to this website, we now have those memories captured in the most beautiful way."</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  If you are interested, your albums will be here with your permission.
+</footer>
+
+<script>
+  function nextImage(albumId) {
+    const carousel = document.getElementById('carousel' + albumId);
+    const images = carousel.querySelectorAll('img');
+    let currentIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+    images[currentIndex].classList.remove('active');
+    let nextIndex = (currentIndex + 1) % images.length;
+    images[nextIndex].classList.add('active');
+  }
+
+  function prevImage(albumId) {
+    const carousel = document.getElementById('carousel' + albumId);
+    const images = carousel.querySelectorAll('img');
+    let currentIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+    images[currentIndex].classList.remove('active');
+    let prevIndex = (currentIndex - 1 + images.length) % images.length;
+    images[prevIndex].classList.add('active');
+  }
+</script>
+
+</body>
+</html>

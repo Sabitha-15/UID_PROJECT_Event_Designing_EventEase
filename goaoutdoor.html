@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Outdoor Event Venues in Goa</title>
+    <style>
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;700&display=swap');
+
+        /* General Styles */
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: #F9E4BC;
+            color: #e3c07b;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            font-size: 42px; /* Increased size */
+            margin-top: 20px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Image Grid */
+        .image-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Only two images per row */
+            gap: 40px; /* Increased gap between images */
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Image Card */
+        .image-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Center the content */
+            background-color: #1e293b;
+        }
+
+        .image-card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 400px; /* Increased height for better image visibility */
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        /* Overlay Text Below the Image */
+        .overlay {
+            padding: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #e3c07b;
+            text-align: center;
+            background: rgba(255, 215, 0, 0.15);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            transition: background 0.3s ease;
+        }
+
+        .image-card:hover .overlay {
+            background: rgba(255, 215, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            font-size: 18px; /* Increased size */
+            text-shadow: 1px 1px 5px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>✨ Discover the Top Outdoor Event Venues in Goa ✨</h2>
+    <div class="image-container" id="imageContainer"></div>
+
+    <script>
+        // Array containing images and Google Maps search links for outdoor venues in Goa
+        const places = [
+            { name: "Sunshine Meadows", img: "outdoor1.jpg", link: "https://www.google.com/maps/search/Sunshine+Meadows+Goa/" },
+            { name: "Ocean Breeze Lawn", img: "outdoor2.jpg", link: "https://www.google.com/maps/search/Ocean+Breeze+Lawn+Goa/" },
+            { name: "Palm Haven Gardens", img: "outdoor3.jpg", link: "https://www.google.com/maps/search/Palm+Haven+Gardens+Goa/" },
+            { name: "Seaside Paradise Venue", img: "outdoor4.jpg", link: "https://www.google.com/maps/search/Seaside+Paradise+Venue+Goa/" },
+            { name: "Starry Nights Lawn", img: "outdoor5.jpg", link: "https://www.google.com/maps/search/Starry+Nights+Lawn+Goa/" },
+            { name: "Goa Green Oasis", img: "outdoor6.jpg", link: "https://www.google.com/maps/search/Goa+Green+Oasis+Venue+Goa/" }
+        ];
+
+        // Get the container div
+        const container = document.getElementById("imageContainer");
+
+        // Loop through the places array and generate HTML elements dynamically
+        places.forEach(place => {
+            // Create anchor element
+            const link = document.createElement("a");
+            link.href = place.link;
+            link.target = "_blank"; // Open in new tab
+            link.classList.add("image-card");
+
+            // Create image element
+            const img = document.createElement("img");
+            img.src = place.img;
+            img.alt = place.name;
+
+            // Create overlay for text below the image
+            const overlay = document.createElement("div");
+            overlay.classList.add("overlay");
+            overlay.textContent = place.name;
+
+            // Append elements inside the link
+            link.appendChild(img);
+            link.appendChild(overlay);
+
+            // Append link inside the container
+            container.appendChild(link);
+        });
+    </script>
+
+    <footer>Designed with Elegance ✨ Experience Luxury in Every Click</footer>
+
+</body>
+</html>

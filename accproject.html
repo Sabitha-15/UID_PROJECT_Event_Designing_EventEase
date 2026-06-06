@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management - Indian Wedding and Event Accessories</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-style: italic;
+            margin: 0;
+            padding: 0;
+            background-color: rgb(248, 227, 232, 0.7);
+        }
+
+        /* Main Section */
+        section {
+            padding: 40px 20px;
+            margin: 0 auto;
+            max-width: 1200px;
+            background-color: rgb(183, 138, 192, 0.5);
+        }
+
+        /* Heading Style */
+        section h2 {
+            color: #131921;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        /* Product Grid Layout - 2 Items per line */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .item {
+            background-color: rgb(248, 227, 232, 0.7);
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .item h3 {
+            padding: 10px;
+            color: #333;
+            background-color: rgb(248, 227, 232, 0.7);
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0;
+            text-transform: capitalize;
+        }
+
+        .item p {
+            padding: 10px;
+            color: #888;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .item .rating {
+            color: rgb(113, 78, 122);
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .item .rating .star {
+            color: rgb(113, 78, 122);
+        }
+
+        .item .btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: rgb(113, 78, 122);
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .item .btn:hover {
+            background-color: rgba(113, 78, 122, 0.5);
+        }
+
+        .selected {
+            background-color: #007BFF; /* Blue color for selected */
+            color: white;
+        }
+
+        /* View All Accessories Button */
+        .view-btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .view-btn-container .btn {
+            padding: 20px 40px;
+            font-size: 20px;
+            background-color: rgb(113, 78, 122);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-btn-container .btn:hover {
+            background-color: rgba(113, 78, 122, 0.5);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+.footer { text-align: center; padding: 20px; background-color:rgb(183,138,192); color: white; font-size: 1rem; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Accessories Section -->
+    <section id="accessories">
+        <h2>Accessories</h2>
+        <div class="container">
+            <!-- Sample Items -->
+            <div class="item">
+                <img src="ring2.jpg" alt="Silver Event Ring">
+                <h3>Hand Ring</h3>
+                <p>Elegant rings with a subtle design, perfect for any special event.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span>
+                    <span class="star">☆</span> (3/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'ring2.jpg', 'Hand Ring', 'Elegant rings with a subtle design, perfect for any special event.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="belt1.jpg" alt="Leather Wedding Belt">
+                <h3>Leather Belt</h3>
+                <p>High-quality leather belt with a polished buckle, ideal for completing your outfit.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'belt1.jpg', 'Leather Belt', 'High-quality leather belt with a polished buckle, ideal for completing your outfit.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="watch1.jpg" alt="Luxurious Watch">
+                <h3>Luxurious Watch</h3>
+                <p>A luxurious timepiece with different accents, perfect for your events.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'watch1.jpg', 'Luxurious Watch', 'A luxurious timepiece with different accents, perfect for your events.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory2.jpg" alt="Bangles Set">
+                <h3>Bangles Set</h3>
+                <p>Stunning bangles for a ceremony.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory2.jpg', 'Bangles Set', 'Stunning bangles for a ceremony.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory3.jpg" alt="Traditional Maang Tikka">
+                <h3>Maang Tikka</h3>
+                <p>Elegant maang tikka for weddings and festivals.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory3.jpg', 'Maang Tikka', 'Elegant maang tikka for weddings and festivals.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory4.jpg" alt="Necklace Set">
+                <h3>Necklace Set</h3>
+                <p>Luxurious necklace set for a perfect look.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory4.jpg', 'Necklace Set', 'Luxurious necklace set for a perfect look.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory5.jpg" alt="Clutch">
+                <h3>Clutch</h3>
+                <p>Elegant clutch for the event essentials.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory5.jpg', 'Clutch', 'Elegant clutch for the event essentials.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory7.jpg" alt="Saree Pins">
+                <h3>Saree Pins</h3>
+                <p>Set of elegant saree pins for your sarees.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory7.jpg', 'Saree Pins', 'Set of elegant saree pins for your sarees.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory9.jpg" alt="Earrings">
+                <h3>Earrings</h3>
+                <p>Earrings for any event.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory9.jpg', 'Earrings', 'Earrings for any event.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory15.jpg" alt="Hairpins">
+                <h3>Hairpins & Hair Accessories</h3>
+                <p>Decorative hairpins & hair accessories for the bridal hairstyle.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory15.jpg', 'Hairpins & Hair Accessories', 'Decorative hairpins & hair accessories for the bridal hairstyle.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory17.jpg" alt="Sun Glasses">
+                <h3>Sun Glasses</h3>
+                <p>Sunglasses add a stylish and fun touch to any celebration, blending fashion with function under the sun!</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory17.jpg', 'Sun Glasses', 'Sunglasses add a stylish and fun touch to any celebration, blending fashion with function under the sun!')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory20.jpg" alt="Bridal Anklet Set">
+                <h3>Anklet Set</h3>
+                <p>Delicate and traditional anklets adorned with bells that make a beautiful sound as you walk.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory20.jpg', 'Anklet Set', 'Delicate and traditional anklets adorned with bells that make a beautiful sound as you walk.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory21.jpg" alt="Bridal Nose Ring">
+                <h3>Nose Ring</h3>
+                <p>Traditional nose ring adorned with intricate designs, perfect for adding elegance to your look.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory21.jpg', 'Nose Ring', 'Traditional nose ring adorned with intricate designs, perfect for adding elegance to your look.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory24.jpg" alt="Bridal Belt">
+                <h3>Waist Chain</h3>
+                <p>Traditional bridal belt adorned with intricate work, typically worn over the lehenga or saree.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory24.jpg', 'Waist Chain', 'Traditional bridal belt adorned with intricate work, typically worn over the lehenga or saree.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory33.jpg" alt="Bridal Bridal Bindi">
+                <h3>Bindi</h3>
+                <p>Classic and beautifully designed bindi that matches your outfit, often embellished with stones and pearls.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span> (4/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory33.jpg', 'Bindi', 'Classic and beautifully designed bindi that matches your outfit, often embellished with stones and pearls.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="accessory35.jpg" alt="Pagdi">
+                <h3>Pagdi</h3>
+                <p>A traditional turban worn by the groom in Indian weddings, usually adorned with jewels and ornaments.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'accessory35.jpg', 'Pagdi', 'A traditional turban worn by the groom in Indian weddings, usually adorned with jewels and ornaments.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="nailpolish1.jpg" alt="Bridal Red Nail Polish">
+                <h3>Nail Polish</h3>
+                <p>Classic and elegant nail polish perfect for your events.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'nailpolish1.jpg', 'Nail Polish', 'Classic and elegant nail polish perfect for your events.')">Select</button>
+            </div>
+            <div class="item">
+                <img src="perfume1.jpg" alt="Royal Jasmine Perfume">
+                <h3>Royal Perfume</h3>
+                <p>Floral and aromatic perfume that adds a fresh and royal fragrance to your presence.</p>
+                <p class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span> (5/5)
+                </p>
+                <button class="btn" onclick="toggleSelect(this, 'perfume1.jpg', 'Royal Perfume', 'Floral and aromatic perfume that adds a fresh and royal fragrance to your presence.')">Select</button>
+            </div>
+        </div>
+
+        <!-- View All Accessories Button -->
+        <div class="view-btn-container">
+            <button class="btn" onclick="window.location.href='accesscontact.html'">View</button>
+        </div>
+    </section>
+
+    <script>
+        // Function to toggle selection on the button click
+        function toggleSelect(button, imgSrc, name, description) {
+            const item = button.closest('.item');
+            const isSelected = button.classList.contains('selected');
+            let selectedAccessories = JSON.parse(localStorage.getItem('selectedAccessories')) || [];
+
+            if (isSelected) {
+                button.classList.remove('selected');
+                button.textContent = 'Select';
+                selectedAccessories = selectedAccessories.filter(accessory => accessory.name !== name);
+            } else {
+                button.classList.add('selected');
+                button.textContent = 'Selected';
+                selectedAccessories.push({ imgSrc, name, description });
+            }
+
+            localStorage.setItem('selectedAccessories', JSON.stringify(selectedAccessories));
+        }
+
+        // Load selected state on page load, but reset button text to "Select"
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectedAccessories = JSON.parse(localStorage.getItem('selectedAccessories')) || [];
+            document.querySelectorAll('.item').forEach(item => {
+                const name = item.querySelector('h3').textContent;
+                const button = item.querySelector('.btn');
+                button.textContent = 'Select'; // Reset button text to "Select" on refresh
+                if (selectedAccessories.some(accessory => accessory.name === name)) {
+                    button.classList.add('selected'); // Keep the selected style
+                }
+            });
+        });
+    </script>
+<div class="footer">
+    <p>&copy; 2025 Dhvani-Elegance in Every Detail.</p>
+  </div>
+
+</body>
+</html>

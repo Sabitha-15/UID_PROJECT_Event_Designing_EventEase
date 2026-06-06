@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>360° Virtual Room Decorator</title>
+  <link rel="stylesheet" href="https://unpkg.com/photo-sphere-viewer@4.0.5/dist/photo-sphere-viewer.min.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    #viewer-container {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .toolbar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .toolbar img {
+      width: 60px;
+      height: 60px;
+      cursor: grab;
+    }
+
+    .decor {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      cursor: move;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+
+<div id="viewer-container">
+  <div class="toolbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/2889/2889735.png" id="plant" draggable="true" ondragstart="drag(event)">
+    <img src="https://cdn-icons-png.flaticon.com/512/2201/2201570.png" id="lamp" draggable="true" ondragstart="drag(event)">
+  </div>
+</div>
+
+<script src="https://unpkg.com/three@0.130.1/build/three.min.js"></script>
+<script src="https://unpkg.com/photo-sphere-viewer@4.0.5/dist/photo-sphere-viewer.min.js"></script>
+
+<script>
+  // Viewer setup
+  const viewer = new PhotoSphereViewer.Viewer({
+    container: document.getElementById('viewer-container'),
+    panorama: 'image.png', // Your panorama image file name
+    navbar: false,
+    defaultLat: 0,
+    defaultLong: 0
+  });
+
+  // Drag function
+  function drag(ev) {
+    ev.dataTransfer.setData("imageId", ev.target.id);
+  }
+
+  const container = document.getElementById("viewer-container");
+
+  container.ondragover = function (e) {
+    e.preventDefault();
+  };
+
+  container.ondrop = function (e) {
+    e.preventDefault();
+    const id = e.dataTransfer.getData("imageId");
+    const img = document.getElementById(id);
+
+    const newImg = document.createElement("img");
+    newImg.src = img.src;
+    newImg.className = "decor";
+    newImg.style.left = (e.clientX - 30) + "px";
+    newImg.style.top = (e.clientY - 30) + "px";
+    newImg.draggable = true;
+
+    newImg.ondragstart = function (ev) {
+      ev.dataTransfer.setData("draggedElement", newImg.outerHTML);
+      newImg.remove();
+    };
+
+    container.appendChild(newImg);
+  };
+</script>
+
+</body>
+</html>

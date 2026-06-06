@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Decoration Items</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #e8d7f1, #fce1f0);
+      background-attachment: fixed;
+      color: #5a496e;
+    }
+
+    .header-block {
+      margin: 40px auto 20px;
+      width: 90%;
+      max-width: 1000px;
+      background: rgba(224, 195, 252, 0.8);
+      border: 3px solid #d5b3f0;
+      border-radius: 25px;
+      padding: 40px 20px;
+      font-size: 3rem;
+      font-weight: 700;
+      text-align: center;
+      color: #4b3b61;
+      box-shadow: 0 10px 25px rgba(108, 75, 133, 0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      padding: 50px 60px;
+      justify-items: center;
+    }
+
+    .item {
+      background-color: #f3e8ff;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(155, 103, 175, 0.15);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(155, 103, 175, 0.3);
+    }
+
+    .item img {
+      width: 100%;
+      height: auto;
+      object-fit: contain; /* Ensure the full image is visible */
+      display: block;
+    }
+
+    .item p {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #4e3f5c;
+      padding: 15px 10px;
+      text-align: center;
+    }
+
+    .item a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+     .footer {
+            text-align: center;
+            padding: 10px;
+            background-color: rgb(183,138,192,0.8);
+            color: solid black;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: repeat(1, 1fr);
+        padding: 30px 20px;
+      }
+
+      .header-block {
+        font-size: 2.2rem;
+        padding: 25px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="header-block">Choose Your Decoration Items</h1>
+
+  <div class="container">
+    <div class="item">
+      <a href="lights.html">
+        <img src="lights.jpg" alt="Lights">
+        <p>Fairy Lights</p>
+      </a>
+    </div>
+
+    <div class="item">
+      <a href="flowers-details.html">
+        <img src="flower.jpg" alt="Flowers">
+        <p>Artificial Flowers</p>
+      </a>
+    </div>
+
+    <div class="item">
+      <a href="curtains-details.html">
+        <img src="curtain.jpg" alt="Curtains">
+        <p>Stylish Curtains</p>
+      </a>
+    </div>
+
+    <div class="item">
+      <a href="wall-art-details.html">
+        <img src="painting.jpg" alt="Wall Art">
+        <p>Wall Art & Paintings</p>
+      </a>
+    </div>
+
+    <div class="item">
+      <a href="decorative-rugs.html">
+        <img src="rugs.jpg" alt="Rugs">
+        <p>Decorative Rugs</p>
+      </a>
+    </div>
+
+    <div class="item">
+      <a href="decorative-vases.html">
+        <img src="vases.jpg" alt="Vases">
+        <p>Decorative Vases</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+ <p>&copy; 2025 Dhvani-Elegance in Every Detail.</p>
+  </div>
+
+</body>
+</html>

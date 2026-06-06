@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Items - Decoration Store</title>
+  <style>
+    body { font-family: 'Arial', sans-serif; background-color: #f8e3e8; margin: 0; padding: 0; color: #333; }
+    h1 { text-align: center; background-color: rgb(183,138,192,0.5); color: white; padding: 20px; margin: 0; font-size: 3rem; }
+    .container { padding: 20px; max-width: 800px; margin: 0 auto; }
+    .item { 
+      background-color: white; 
+      border-radius: 10px; 
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+      padding: 15px; 
+      margin-bottom: 15px; 
+      display: flex; 
+      align-items: center; 
+      gap: 20px; 
+    }
+    .item img { 
+      width: 100px; 
+      height: 100px; 
+      object-fit: cover; 
+      border-radius: 5px; 
+    }
+    .item-details { 
+      flex: 1; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+    }
+    .item p { font-size: 1.2rem; font-weight: bold; margin: 0; }
+    .price { font-size: 1.3rem; color: #4caf50; }
+    .total { text-align: right; padding: 20px; font-size: 1.5rem; font-weight: bold; }
+    .back-btn { 
+      display: inline-block; 
+      margin: 10px 5px; 
+      padding: 10px 20px; 
+      background-color: rgb(183,138,192); 
+      color: white; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-size: 1.1rem; 
+    }
+    .button-container { text-align: center; margin: 20px 0; }
+    .footer { text-align: center; padding: 20px; background-color: rgb(183,138,192,0.5); color: white; font-size: 1rem; }
+    .no-items { text-align: center; font-size: 1.2rem; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Selected Items</h1>
+  <div class="container" id="selected-items-container">
+    <div class="no-items">No items selected.</div>
+  </div>
+  <div class="total" id="total-price">Total: ₹0</div>
+  <div class="button-container">
+    <button class="back-btn" onclick="window.location.href='lights.html'">Back to Lights</button>
+    <button class="back-btn" onclick="window.location.href='flowers-details.html'">Back to Flowers</button>
+    <button class="back-btn" onclick="window.location.href='curtains-details.html'">Back to Curtains</button>
+    <button class="back-btn" onclick="window.location.href='wall-art-details.html'">Back to Wall Art</button>
+    <button class="back-btn" onclick="window.location.href='decorative-rugs.html'">Back to Rugs</button>
+    <button class="back-btn" onclick="window.location.href='decorative-vases.html'">Back to Vases</button>
+  </div>
+  <div class="footer">
+    <p>© 2025 Dhvani-Elegance in Every Detail.</p>
+  </div>
+  <script>
+    const itemImages = {
+      'Fairy Lights': 'fairylights1.jpg',
+      'String Lights': 'stringlights.jpg',
+      'LED Lights': 'ledstriplights.jpg',
+      'Decorative Lights': 'decorativelights.jpg',
+      'Battery Operated Lights': 'Batteryoperatedlights.jpg',
+      'LED Strip Lights': 'ledlightstrips.jpg',
+      'Red Rose Bouquet': 'redrose.jpg',
+      'Lilies Bouquet': 'lilyboq.jpg',
+      'Pink Tulips': 'pinktulip.jpg',
+      'Sunflower Bouquet': 'sunflower.jpg',
+      'Orchid Arrangement': 'orchid.jpg',
+      'White Daisies': 'whitedaise.jpg',
+      'White Linen Curtains': 'whitecurtains.jpg',
+      'Black Velvet Curtains': 'blackvelevet.jpg',
+      'Sheer White Curtains': 'sheerwhite.jpg',
+      'Red Polyester Curtains': 'redpolyster.jpg',
+      'Floral Pattern Curtains': 'floral.jpg',
+      'Striped Curtains': 'strippedcur.jpg',
+      'Modern Art Painting': 'modernart.jpg',
+      'Abstract Wall Art': 'abstract.jpg',
+      'Landscape Canvas': 'landscape.jpg',
+      'Nature Themed Art': 'naturethemed.jpg',
+      'Pop Art Canvas': 'pop.jpg',
+      'Vintage Portrait Art': 'vinatge.jpg',
+      'Woolen Rug': 'Woolen Rug.jpg',
+      'Geometric Rug': 'Geometric Rug.jpg',
+      'Vintage Rug': 'Vintage Rug.jpg',
+      'Abstract Rug': 'Abstract Rug.jpg',
+      'Patterned Rug': 'patterend rug.jpg',
+      'Shaggy Rug': 'Shaggy rug.jpg',
+      'Ceramic Vase': 'ceramicvase.jpg',
+      'Glass Vase': 'glassvase.jpg',
+      'Wooden Vase': 'woodenvase.jpg',
+      'Metallic Vase': 'mettalicvase.jpg',
+      'Hand-Painted Vase': 'handpaintedvase.jpg',
+      'Colorful Vase': 'colorfulvase.jpg'
+    };
+
+    const selectedItems = JSON.parse(localStorage.getItem('selectedItems')) || [];
+    const container = document.getElementById('selected-items-container');
+    const totalPriceElement = document.getElementById('total-price');
+
+    if (selectedItems.length > 0) {
+      container.innerHTML = '';
+      let total = 0;
+      selectedItems.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'item';
+        const imageSrc = itemImages[item.name] || 'default.jpg'; // Fallback image if not found
+        itemDiv.innerHTML = `
+          <img src="${imageSrc}" alt="${item.name}">
+          <div class="item-details">
+            <p>${item.name}</p>
+            <div class="price">₹${item.price}</div>
+          </div>
+        `;
+        container.appendChild(itemDiv);
+        total += item.price;
+      });
+      totalPriceElement.textContent = `Total: ₹${total}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Wall Art - Decoration Store</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8e3e8;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      background-color: rgba(183, 138, 192, 0.5);
+      color: white;
+      padding: 20px;
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+    .item {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 300px;
+    }
+    .item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .item p {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .price {
+      font-size: 1.3rem;
+      color: #4caf50;
+      margin-bottom: 10px;
+    }
+    .delete-btn {
+      padding: 8px 16px;
+      background-color: #e57373;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+    .delete-btn:hover {
+      background-color: #d32f2f;
+    }
+    .total {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+      margin: 20px 0;
+    }
+    .back-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: rgb(183, 138, 192);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .back-btn:hover {
+      background-color: rgb(163, 118, 172);
+    }
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(183, 138, 192, 0.5);
+      color: white;
+      font-size: 1rem;
+    }
+    .empty-message {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #666;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Selected Wall Art</h1>
+  <div class="container" id="selected-items-container"></div>
+  <div class="total" id="total-price"></div>
+  <button class="back-btn" onclick="window.location.href='wall-art-details.html'">Back to Wall Art Collection</button>
+  <div class="footer">
+    <p>© 2025 Dhvani-Elegance in Every Detail.</p>
+  </div>
+  <script>
+    // Array of wall art items with their details (including images)
+    const items = [
+      { name: "Modern Art Painting", price: 680, image: "modernart.jpg" },
+      { name: "Abstract Wall Art", price: 500, image: "abstract.jpg" },
+      { name: "Landscape Canvas", price: 600, image: "landscape.jpg" },
+      { name: "Nature Themed Art", price: 850, image: "naturethemed.jpg" },
+      { name: "Pop Art Canvas", price: 700, image: "pop.jpg" },
+      { name: "Vintage Portrait Art", price: 500, image: "vinatge.jpg" }
+    ];
+
+    const container = document.getElementById('selected-items-container');
+    const totalPriceElement = document.getElementById('total-price');
+
+    // Function to render the items
+    function renderItems() {
+      // Retrieve selected items from localStorage
+      const selectedItems = JSON.parse(localStorage.getItem('selectedItemswallart')) || [];
+      container.innerHTML = ''; // Clear the container
+
+      if (selectedItems.length === 0) {
+        container.innerHTML = '<p class="empty-message">No wall art selected.</p>';
+        totalPriceElement.textContent = 'Total Price: ₹0';
+      } else {
+        // Calculate total price and display items
+        let totalPrice = 0;
+        selectedItems.forEach(selected => {
+          const item = items.find(i => i.name === selected.name);
+          if (item) {
+            totalPrice += item.price;
+            const itemElement = document.createElement('div');
+            itemElement.classList.add('item');
+            itemElement.innerHTML = `
+              <img src="${item.image}" alt="${item.name}">
+              <p>${item.name}</p>
+              <div class="price">₹${item.price}</div>
+              <button class="delete-btn" onclick="deleteItem('${item.name}')">Delete</button>
+            `;
+            container.appendChild(itemElement);
+          }
+        });
+        totalPriceElement.textContent = `Total Price: ₹${totalPrice}`;
+      }
+    }
+
+    // Function to delete an item
+    function deleteItem(itemName) {
+      let selectedItems = JSON.parse(localStorage.getItem('selectedItemswallart')) || [];
+      // Remove the item with the matching name
+      selectedItems = selectedItems.filter(item => item.name !== itemName);
+      // Update localStorage
+      localStorage.setItem('selectedItemswallart', JSON.stringify(selectedItems));
+      // Re-render the items
+      renderItems();
+      alert(`${itemName} has been removed from your selection.`);
+    }
+
+    // Initial render
+    renderItems();
+  </script>
+</body>
+</html>
